@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Real Estate Project",
+      "description": "Server-managed real estate campaign across plotted estates, commercial SCOs, and industrial parks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "slug": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 140 },
+        "developerName": { "type": "string", "maxLength": 140 },
+        "assetType": { "type": "string", "enum": ["plotted_estate", "commercial_sco", "industrial_park"] },
+        "visibilityMode": { "type": "string", "enum": ["full_transparent", "status_gated_pricing", "curated_scarcity"] },
+        "reraNumber": { "type": "string", "maxLength": 80 }
+      },
+      "required": ["id", "slug", "ownerId", "name", "assetType"]
+    },
+    "Unit": {
+      "title": "Masterplan Unit / Plot / Bay",
+      "description": "Server-managed unit polygon, live availability status, pricing, and engagement counters.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "code": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["available", "on_hold", "sold", "upcoming"] },
+        "priceInr": { "type": "number" },
+        "viewsCount": { "type": "number" }
+      },
+      "required": ["id", "projectId", "code", "status", "priceInr"]
+    },
+    "ChannelPartner": {
+      "title": "Verified Channel Partner",
+      "description": "Server-managed registered broker/mandate desk used for co-branded links.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "slug": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 120 },
+        "agencyName": { "type": "string", "maxLength": 160 },
+        "reraAgentId": { "type": "string", "maxLength": 80 }
+      },
+      "required": ["id", "slug", "name", "agencyName", "reraAgentId"]
+    },
+    "LeadLock": {
+      "title": "Cryptographic CP Lead Lock",
+      "description": "Server-only private attribution ledger containing buyer PII, SHA-256 lock hash, Gate Pass, and EOI status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "lockHash": { "type": "string", "maxLength": 64 },
+        "gatePassCode": { "type": "string", "maxLength": 32 },
+        "eoiStatus": { "type": "string", "enum": ["sent", "opened", "signed", "submitted"] }
+      },
+      "required": ["id", "projectId", "lockHash", "gatePassCode"]
+    },
+    "TelemetryEvent": {
+      "title": "Campaign Telemetry Event",
+      "description": "Server-only event log powering masterplan heatmaps and channel attribution.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "eventType": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "projectId", "eventType"]
+    },
+    "SavedUnit": {
+      "title": "Buyer Shortlisted Unit",
+      "description": "User-owned unit bookmark and private buyer notes stored directly via Firebase Web SDK.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "projectSlug": { "type": "string", "maxLength": 80 },
+        "projectName": { "type": "string", "maxLength": 140 },
+        "unitId": { "type": "string", "maxLength": 64 },
+        "unitCode": { "type": "string", "maxLength": 32 },
+        "unitLabel": { "type": "string", "maxLength": 160 },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "projectId", "projectSlug", "projectName", "unitId", "unitCode", "unitLabel", "note", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Server-owned real estate project records managed via Firebase Admin SDK."
+    },
+    "/units/{unitId}": {
+      "schema": "Unit",
+      "description": "Server-owned masterplan unit polygons, availability, and counters."
+    },
+    "/channelPartners/{cpId}": {
+      "schema": "ChannelPartner",
+      "description": "Server-owned verified channel partner profiles for co-branded sharing."
+    },
+    "/leadLocks/{leadId}": {
+      "schema": "LeadLock",
+      "description": "Server-only private PII attribution ledger and EOI pipeline."
+    },
+    "/telemetryEvents/{eventId}": {
+      "schema": "TelemetryEvent",
+      "description": "Server-only engagement events for demand heatmaps."
+    },
+    "/savedUnits/{savedId}": {
+      "schema": "SavedUnit",
+      "description": "Owner-scoped buyer/investor unit shortlists synced via Firestore Web SDK."
+    }
+  }
+}

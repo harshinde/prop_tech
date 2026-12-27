@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f6f4ef;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ece8df;
+  --ink-primary: #151412;
+  --ink-secondary: #57534e;
+  --ink-muted: #78716c;
+  --border-hairline: rgba(21, 20, 18, 0.11);
+  --accent-plotted: #9a4d1f;
+  --accent-sco: #0f6a62;
+  --accent-industrial: #1d4ed8;
+  --status-available: #15803d;
+  --status-hold: #b45309;
+  --status-sold: #b91c1c;
+  --status-upcoming: #475569;
+}
+
+@theme inline {
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Native top-layer modal dialogs with light-dismiss backdrop (Modern Web Guidance) */
+dialog.tp-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 1rem;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  max-width: min(720px, calc(100vw - 1.5rem));
+  max-height: min(90dvh, 880px);
+  width: 100%;
+  box-shadow: 0 28px 70px -16px rgba(15, 14, 12, 0.32);
+  overflow: hidden;
+}
+
+dialog.tp-dialog::backdrop {
+  background: rgba(15, 14, 12, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+/* Accessible post-interaction validation (Modern Web Guidance: :user-invalid) */
+.tp-input {
+  width: 100%;
+  border: 1px solid var(--border-hairline);
+  background: #ffffff;
+  border-radius: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.925rem;
+  color: var(--ink-primary);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.tp-input:focus-visible {
+  outline: none;
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 3px rgba(21, 20, 18, 0.1);
+}
+
+.tp-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #c62828;
+  background-color: #fff6f6;
+}
+
+.tp-input:is(:user-invalid, .user-invalid-fallback) + .tp-error-msg {
+  display: flex;
+}
+
+.tp-input:user-valid {
+  border-color: #15803d;
+}
+
+.tp-error-msg {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: #b91c1c;
+}
+
+/* Container-query responsive data table (Modern Web Guidance) */
+.tp-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 75vh);
+  container-type: inline-size;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.875rem;
+  background: var(--bg-surface);
+}
+
+.tp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.tp-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #f1eee7;
+}
+
+.tp-table th,
+.tp-table td {
+  padding: 0.75rem 0.95rem;
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tp-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--bg-surface);
+  font-weight: 600;
+}
+
+@container (width < 620px) {
+  .tp-table,
+  .tp-table thead,
+  .tp-table tbody,
+  .tp-table tr,
+  .tp-table th,
+  .tp-table td {
+    display: block;
+  }
+
+  .tp-table thead {
+    display: none;
+  }
+
+  .tp-table tr {
+    margin: 0.75rem;
+    border: 1px solid var(--border-hairline);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .tp-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    background: #f1eee7;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .tp-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    white-space: normal;
+  }
+
+  .tp-table td::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

@@ -1,0 +1,133 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection projects/{projectId}: Server-managed project catalog (id, slug, ownerId, name, developerName, assetType, visibilityMode, reraNumber). Written and read via Firebase Admin SDK only.
+// - Collection units/{unitId}: Server-managed masterplan units, polygons, pricing, and engagement counters. Written and read via Firebase Admin SDK only.
+// - Collection channelPartners/{cpId}: Server-managed verified Channel Partner profiles for co-branded pitch links. Written and read via Firebase Admin SDK only.
+// - Collection leadLocks/{leadId}: Server-only private PII attribution ledger (buyerName, buyerPhone, buyerEmail, lockHash, gatePassCode, eoiStatus). Written and read via Firebase Admin SDK only.
+// - Collection telemetryEvents/{eventId}: Server-only campaign engagement events. Written and read via Firebase Admin SDK only.
+// - Collection savedUnits/{savedId} (ID: "{uid}_{unitId}"):
+//     ownerId: string (required, immutable, == request.auth.uid, size 1..128)
+//     projectId: string (required, immutable, size 1..64)
+//     projectSlug: string (required, immutable, size 1..80, matches ^[a-z0-9-]+$)
+//     projectName: string (required, size 1..140)
+//     unitId: string (required, immutable, size 1..64)
+//     unitCode: string (required, size 1..32)
+//     unitLabel: string (required, size 1..160)
+//     note: string (required, size 0..500)
+//     createdAt: string (required, immutable, ISO-8601 string, size 10..40)
+//     updatedAt: string (required, ISO-8601 string, size 10..40)
+//
+// Access Matrix:
+// - projects, units, channelPartners, leadLocks, telemetryEvents -> get/list/create/update/delete: Server-only (Firebase Admin SDK); client direct access denied.
+// - savedUnits ->
+//     get/list: owner only (resource.data.ownerId == request.auth.uid, matches client where('ownerId', '==', uid));
+//     create: owner only (request.resource.data.ownerId == request.auth.uid, doc ID matches uid + '_' + unitId, isValidSavedUnit);
+//     update: owner only (resource.data.ownerId == request.auth.uid, immutable ownerId/projectId/projectSlug/unitId/createdAt unchanged, mutable projectName/unitCode/unitLabel/note/updatedAt, isValidSavedUnit);
+//     delete: owner only (resource.data.ownerId == request.auth.uid).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isValidSlug(val) {
+      return val is string && val.size() >= 1 && val.size() <= 80 && val.matches("^[a-z0-9-]+$");
+    }
+
+    function isValidIsoTimestamp(val) {
+      return val is string && val.size() >= 10 && val.size() <= 40 && val.matches("^\\d{4}-\\d{2}-\\d{2}T.*$");
+    }
+
+    function isValidSavedUnit(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'projectId',
+          'projectSlug',
+          'projectName',
+          'unitId',
+          'unitCode',
+          'unitLabel',
+          'note',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'projectId',
+          'projectSlug',
+          'projectName',
+          'unitId',
+          'unitCode',
+          'unitLabel',
+          'note',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isNonEmptyString(data.ownerId, 128)
+        && isNonEmptyString(data.projectId, 64)
+        && isValidSlug(data.projectSlug)
+        && isNonEmptyString(data.projectName, 140)
+        && isNonEmptyString(data.unitId, 64)
+        && isNonEmptyString(data.unitCode, 32)
+        && isNonEmptyString(data.unitLabel, 160)
+        && data.note is string && data.note.size() <= 500
+        && isValidIsoTimestamp(data.createdAt)
+        && isValidIsoTimestamp(data.updatedAt);
+    }
+
+    // Server-managed collections (Firebase Admin SDK with verified ID tokens & RBAC)
+    match /projects/{projectId} {
+      allow read, write: if false;
+    }
+
+    match /units/{unitId} {
+      allow read, write: if false;
+    }
+
+    match /channelPartners/{cpId} {
+      allow read, write: if false;
+    }
+
+    match /leadLocks/{leadId} {
+      allow read, write: if false;
+    }
+
+    match /telemetryEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    // User-owned shortlisted units accessed via Firebase Web SDK
+    match /savedUnits/{savedId} {
+      allow get, list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && savedId == request.auth.uid + '_' + request.resource.data.unitId
+        && isValidSavedUnit(request.resource.data);
+
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && areImmutableFieldsUnchanged(['ownerId', 'projectId', 'projectSlug', 'unitId', 'createdAt'])
+        && isValidSavedUnit(request.resource.data);
+
+      allow delete: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+    }
+
+    // Default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
