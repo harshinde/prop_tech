@@ -1,5 +1,5 @@
 # Product Requirements Document & Go-To-Market Strategy
-**Working Name:** `TerraPitch` *(placeholder — India-Adapted Interactive Masterplan & CP-Safe Demand Engine)*  
+**Brand:** `LayoutPitch` (`layoutpitch.com` / preview: `layoutpitch.cloud.run`) — *India-First Interactive Masterplan, CP-Safe Lead-Lock & Demand Intelligence Platform*  
 **Target Wedge:** Plotted Developments & Luxury Villas • Commercial Strata / SCO Plots • Grade-A Warehousing & Industrial Parks • NRI & Institutional Investment Sales  
 **Date:** December 2026
 
@@ -9,12 +9,15 @@
 
 Vision Pitch proved in Australia and the US that **replacing static PDF brochures with a single, live, trackable Interactive Presentation + Unit-Level Demand Dashboard** accelerates pre-sales and gives developers pricing power.
 
-However, in India, **two extra forces change the entire game**:
+However, in India, **three structural forces make this an even larger opportunity**:
 1. **The Channel Partner (CP) & WhatsApp Reality:** Over 60–75% of primary real estate transactions in India flow through fragmented Channel Partners and WhatsApp forwarding. Any digital tool that threatens CP commissions gets boycotted; any tool that **protects CP leads while giving developers unit-level demand intelligence** spreads virally.
-2. **The AI & Agentic Advantage:** Vision Pitch operates as a services-heavy studio (taking 1–2 weeks per build). With multimodal AI ingestion (**PDF Brochure + Masterplan Image + Excel Inventory → 90%-ready Interactive Pitch in <15 minutes**) and agentic software engineering, we can deliver **agency-grade polish at SaaS speed and 85%+ software margins**.
+2. **The Industrial & Corridor Supply Wave (DPIIT / IILB / BHAVYA Validation):** As of Dec 2026, DPIIT’s GIS-enabled **India Industrial Land Bank (IILB)** has mapped **4,298 industrial parks** with **~88,000 hectares (~2.17 lakh acres)** open for investment, **258 operational plug-and-play parks**, and **100 more plug-and-play parks** funded under **BHAVYA** (₹33,660 Cr), alongside 20 approved **NICDP** corridor nodes (first 4 nodes already allotted 484 plots / 4,997 acres / ₹2.24L Cr). While IILB solves **public macro GIS discovery**, it creates a massive private-sector conversion gap across the surrounding **Grade-A warehousing parks, PPP plug-and-play estates, commercial SCO strips, and plotted townships**—all pitched remotely to domestic/NRI/global buyers and CXOs via IPCs and regional brokers.
+3. **The AI & Agentic Advantage:** Legacy visualization vendors operate as services-heavy studios (taking 1–2 weeks per build). With multimodal AI ingestion (**CAD Layout / PDF Brochure + CSV Inventory → Interactive Pitch in minutes**) and agentic software engineering, **LayoutPitch** delivers **agency-grade polish at SaaS speed and 85%+ software margins**.
 
 > [!IMPORTANT]
-> **One-Line Positioning:** Turn any project's static PDF brochure and masterplan into a **WhatsApp-native Interactive Pitch** with **CP-safe lead locking** and **real-time plot/unit demand intelligence**—live in hours, not weeks.
+> **One-Line Positioning:** Turn any project's sanctioned CAD layout or static PDF brochure into a **WhatsApp-native Interactive Pitch** with **CP-safe lead locking** and **real-time plot/unit demand intelligence**—live in hours, not weeks.
+>
+> **Investor-Deck Framing:** *The government solved macro GIS discovery across 88,000 hectares and 4,298 industrial parks; **LayoutPitch** is the private interactive sales room, CP/IPC attribution ledger, and unit-level demand intelligence layer that turns those layouts into closed deals.*
 
 ---
 
@@ -182,20 +185,20 @@ flowchart TB
 
 ## 5. Growth Loops (How We Compound)
 
-Instead of relying purely on expensive enterprise field sales, we engineer **four compounding loops**:
+Instead of relying purely on expensive enterprise field sales, we engineer **five compounding loops**:
 
 ```mermaid
 flowchart LR
     subgraph L1["Loop 1: CP Trojan Horse (B2B2B)"]
         A1["1 Developer Launches<br/>Interactive Pitch"] --> A2["Invites 100 CPs to<br/>Generate Lead-Locked Links"]
         A2 --> A3["CPs Close Faster w/<br/>Zero Lead Poaching"]
-        A3 --> A4["CPs Demand TerraPitch<br/>from Other Developers"]
+        A3 --> A4["CPs Demand LayoutPitch<br/>from Other Developers"]
         A4 --> A1
     end
 
     subgraph L2["Loop 2: WhatsApp Viral Watermark"]
         B1["Buyer Forwards Live Link<br/>to Family / NRI Group"] --> B2["Competing Builders &<br/>Brokers Spy on Launch"]
-        B2 --> B3["Clicks 'Powered by TerraPitch'<br/>→ Free PDF-to-Pitch Sandbox"]
+        B2 --> B3["Clicks 'Powered by LayoutPitch'<br/>→ Free CAD/PDF-to-Pitch Studio"]
         B3 --> B1
     end
 ```
@@ -206,13 +209,18 @@ flowchart LR
    - Once CPs love having a premium personal pitch link + lead-lock protection, they actively pull us into neighboring developers—and we can even let top CPs create *"Curated Portfolio Pitches"* across approved developer projects.
 2. **Loop 2 — The WhatsApp-Forwarded "Spy & Convert" Loop:**
    - In Indian real estate, **every builder and marketing head obsessively inspects rival project launches on WhatsApp**.
-   - Every shared pitch carries a tasteful, high-craft footer (*"Interactive Masterplan by TerraPitch • Launch yours in 24 hrs"*) leading to an interactive **instant sandbox** where a rival marketing manager uploads their own PDF and sees a draft preview in 5 minutes.
+   - Every shared pitch carries a tasteful, high-craft footer (*"Interactive Masterplan by LayoutPitch • Launch yours in 24 hrs"*) leading to an interactive **instant Studio** where a rival marketing manager uploads their own CAD/PDF and sees a draft preview in minutes.
 3. **Loop 3 — The IPC / Mandate Agency Channel Loop:**
    - Partner with regional desks at **CBRE, JLL, Knight Frank, Colliers India**, and specialist mandate houses (**Guardians, Anarock, Square Yards, regional boutique mandate firms**).
    - Offer agencies a **free/discounted Pitch Builder seat** for winning developer mandates; once they win the mandate using our interactive proposal, the developer funds the live campaign subscription. *One agency relationship = 10–40 projects/year.*
 4. **Loop 4 — The First-Party Buyer Demand Flywheel (Medium-Term Moat):**
    - Every Meta CAPI + Social Boost campaign across our clients builds proprietary intelligence on high-intent commercial, plotted, and NRI buyers (micro-market preferences, budget bands, plot-facing biases).
    - Better targeting lowers cost-per-site-visit for future clients → making our optional **Social Boost** add-on impossible for generic digital agencies to beat.
+5. **Loop 5 — The DPIIT / IILB Corridor Content, Programmatic SEO & ABM Lead-Gen Flywheel:**
+   - **Public Corridor Intelligence Guides (`/corridors/[slug]`):** Without compromising the clean B2B Home Page (`/`), publish open, SEO-indexed micro-market briefs around high-velocity DPIIT/IILB & NICDP nodes (e.g., *Chakan MIDC*, *Dholera SIR*, *Devanahalli KIADB*, *Greater Noida YEIDA*, *Oragadam*, *Hosur*, *Shendra-Bidkin*) summarizing available industrial hectares, plug-and-play utility readiness, and expressway/freight connectivity—paired with a direct B2B CTA (*"Launching a private park, SCO strip, or plotted estate in this corridor? Build your interactive pitch in Studio →"*).
+   - **High-ACV Outbound ABM ("Demo-of-Your-Own-Park"):** Use the 4,298 mapped parks and 258 plug-and-play parks as a structured territory map to identify the top 50–100 private industrial developers, PPP park operators, and IPC industrial teams sitting adjacent to those nodes; ingest their public brochure into LayoutPitch Studio and send their Sales/Leasing Head a live interactive link of *their own park*.
+   - **Quarterly "LayoutPitch India Corridor Demand Report":** Pair public DPIIT/IILB supply metrics (*where land is available*) with anonymized, aggregated LayoutPitch buyer telemetry (*which corridors, plot sizes, and dock specs attract the highest dwell time and EOIs*) to drive earned media (ET Realty / Mint / LinkedIn) and enterprise inbound pull.
+   - *Strict Guardrail:* Never scrape or mirror IILB as a competing public directory (low monetization, stale allotment data); use IILB purely as macro context + SEO/ABM top-of-funnel into private LayoutPitch Studio workspaces.
 
 ---
 
@@ -305,9 +313,14 @@ flowchart LR
 
 ---
 
-## 8. Key Open Questions Before We Start Building
+## 8. Current Implementation Status (Wave 1 Live)
 
-Before initializing the codebase in [prop_tech](file:///home/antigravity/harshinde/prop_tech), let's align on three choices:
-1. **First Flagship Showcase Asset:** Which vertical should we model our first end-to-end sample project & demo data around—**(A) A Plotted Villa Development** (e.g., Devanahalli / Alibaug / Goa), **(B) A Commercial SCO / Strata Business Park** (e.g., Gurugram / Pune), or **(C) A Grade-A Warehousing / Industrial Park**?
-2. **Wave 1 Tech & Hosting Preference:** Are you comfortable with **Next.js (TypeScript) + Tailwind + PostgreSQL/Drizzle + Cloudflare R2** (with local Docker/Postgres + SQLite/mocked WhatsApp for rapid local dev), or do you prefer a different stack (e.g., Cloudflare Workers + D1/R2, or Python FastAPI backend)?
-3. **Immediate Next Step:** Should we commit the PRD & architecture docs into `harshinde/prop_tech` and **start scaffolding Wave 1** (beginning with the Interactive Pitch Player + Masterplan Studio + Demand Heatmap), or refine any section of the PRD/monetization model first?
+- **Live Preview URL:** `https://layoutpitch.cloud.run` (target production domains: `layoutpitch.com` / `layoutpitch.in`)
+- **Shipped Wave 1 Scope:**
+  - Polymorphic 3-vertical architecture spanning **Early-Stage CAD Plotted Villa Estate** (*Solara Grove*), **Mid-Stage Commercial SCO** (*Apex 84 High-Street*), and **Late-Stage Grade-A Industrial Park** (*Vayu Industrial & Logistics Park*) with transparent illustrative provenance labeling.
+  - Rotating 3-persona B2B Platform Hero (`Developers & Promoters`, `Mandate Houses & IPCs`, `Channel Partners & Brokers`) + curated 3-demo Home Page funnel routing real customer campaigns into isolated `/studio` workspaces.
+  - Cloud Firestore Enterprise + audited `firestore.rules`, Firebase Auth (Google Sign-In), Google Maps Platform Corridor Explorer, CP Co-Branded Links with SHA-256 45-day Lead-Lock & Gate Pass QR (`LP-*`), Demand Heatmap Dashboard, and AI Pitch Studio.
+- **Immediate Next Priorities (Wave 2 Candidates):**
+  1. Direct CAD/image upload & real Gemini multimodal extraction in `/studio`.
+  2. First 10 programmatic **Corridor Intelligence Briefs** (`/corridors/[slug]`) built around top DPIIT/IILB & NICDP nodes for B2B SEO & ABM outbound.
+  3. Live Meta WhatsApp Cloud API alerts + Sell.Do / Zoho CRM webhooks.
