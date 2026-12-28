@@ -26,6 +26,7 @@ import {
 import { VisionRevealSlider } from './VisionRevealSlider';
 import { InteractiveMasterplan } from './InteractiveMasterplan';
 import { GoogleMapsCorridor } from './GoogleMapsCorridor';
+import { IndustrialUtilitySpecLayer } from './IndustrialUtilitySpecLayer';
 import { UnitDetailDialog } from './UnitDetailDialog';
 import { AuthButton } from './AuthButton';
 import { useAuth } from './AuthProvider';
@@ -394,13 +395,23 @@ export function PitchPlayerClient({
 
         {/* SECTION 3: Google Maps Platform Location & Infrastructure Corridor */}
         <section id="location" className="scroll-mt-20 space-y-5">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-              02 • Location Intelligence &amp; Connectivity
-            </p>
-            <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)] sm:text-4xl">
-              {project.microMarket}, {project.city}
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                02 • Location Intelligence &amp; Connectivity
+              </p>
+              <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)] sm:text-4xl">
+                {project.microMarket}, {project.city}
+              </h2>
+            </div>
+            {project.corridorSlug && (
+              <Link
+                href={`/corridors/${project.corridorSlug}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
+              >
+                Explore Macro Corridor Brief →
+              </Link>
+            )}
           </div>
 
           <GoogleMapsCorridor
@@ -409,11 +420,21 @@ export function PitchPlayerClient({
           />
         </section>
 
+        {/* SECTION 3B (Industrial Parks): Plug-and-Play Industrial Corridor & Utility Spec Layer */}
+        {project.industrialSpecs && (
+          <IndustrialUtilitySpecLayer
+            project={project}
+            specs={project.industrialSpecs}
+            units={units}
+            onSelectUnit={handleSelectUnit}
+          />
+        )}
+
         {/* SECTION 4: Construction Progress Timeline & Overview */}
         <section className="grid gap-8 lg:grid-cols-12">
           <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 lg:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-              03 • Asset Narrative
+              {project.industrialSpecs ? '04' : '03'} • Asset Narrative
             </p>
             <h2 className="mt-1.5 font-serif text-3xl text-[var(--ink-primary)]">
               Why {project.name}
@@ -441,7 +462,7 @@ export function PitchPlayerClient({
 
           <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-              04 • Execution &amp; RERA Milestones
+              {project.industrialSpecs ? '05' : '04'} • Execution &amp; RERA Milestones
             </p>
             <h2 className="mt-1.5 font-serif text-3xl text-[var(--ink-primary)]">
               Construction &amp; Handover Tracker

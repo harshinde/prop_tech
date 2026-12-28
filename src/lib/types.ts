@@ -52,6 +52,36 @@ export interface UnitAttributes {
 export type LifecycleStage = 'early_stage' | 'mid_stage' | 'late_stage';
 export type MasterplanMode = 'architectural_cad' | 'aerial_concept' | 'completed_aerial';
 
+export interface IndustrialSpecItem {
+  label: string;
+  value: string;
+  detail: string;
+}
+
+export interface IndustrialComplianceItem {
+  title: string;
+  status: 'ready' | 'pre_certified' | 'available';
+  authority: string;
+  detail: string;
+}
+
+export interface IndustrialCorridorSpecs {
+  corridorName: string;
+  iilbClusterTag: string;
+  plugAndPlayGrade: string;
+  sanctionedPowerMva: string;
+  waterCapacityKld: string;
+  apronWidthM: string;
+  fireSystemSpec: string;
+  esgCertification: string;
+  baseRentPerSqftInr: number;
+  camPerSqftInr: number;
+  freightAccessSummary: string;
+  utilities: IndustrialSpecItem[];
+  civilSpecs: IndustrialSpecItem[];
+  compliances: IndustrialComplianceItem[];
+}
+
 export interface ProjectDTO {
   id: string;
   slug: string;
@@ -60,6 +90,8 @@ export interface ProjectDTO {
   lifecycleStage: LifecycleStage;
   mediaProvenance: string;
   masterplanMode: MasterplanMode;
+  corridorSlug?: string;
+  industrialSpecs?: IndustrialCorridorSpecs;
   name: string;
   developerName: string;
   tagline: string;

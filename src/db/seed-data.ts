@@ -10,6 +10,7 @@ import type {
   PolygonPoint,
   LifecycleStage,
   MasterplanMode,
+  IndustrialCorridorSpecs,
   UnitAttributes,
   BuyerType,
   IntentType,
@@ -24,6 +25,8 @@ export interface SeedProject {
   lifecycleStage: LifecycleStage;
   mediaProvenance: string;
   masterplanMode: MasterplanMode;
+  corridorSlug?: string;
+  industrialSpecs?: IndustrialCorridorSpecs;
   name: string;
   developerName: string;
   tagline: string;
@@ -108,6 +111,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lifecycleStage: 'early_stage',
     mediaProvenance: 'Illustrative Sample • CAD Site Plan & Concept Visual',
     masterplanMode: 'architectural_cad',
+    corridorSlug: 'devanahalli-kiadb',
     name: 'Solara Grove',
     developerName: 'Veridian Landcraft (Sample)',
     tagline: 'Early-stage plotted estate showcasing vector CAD masterplan & site-to-vision reveal before groundbreaking.',
@@ -207,6 +211,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lifecycleStage: 'mid_stage',
     mediaProvenance: 'Illustrative Sample • Excavation Site & Concept Elevation',
     masterplanMode: 'aerial_concept',
+    corridorSlug: 'dwarka-expressway-ncr',
     name: 'Apex 84 High-Street',
     developerName: 'Meridian Urban Ventures (Sample)',
     tagline: 'Mid-stage commercial SCO launch combining live excavation progress with interactive B+G+4 yield modeling.',
@@ -306,6 +311,103 @@ export const SEED_PROJECTS: SeedProject[] = [
     lifecycleStage: 'late_stage',
     mediaProvenance: 'Illustrative Sample • Completed Facility Concept',
     masterplanMode: 'completed_aerial',
+    corridorSlug: 'chakan-midc',
+    industrialSpecs: {
+      corridorName: 'Chakan MIDC',
+      iilbClusterTag: 'IILB-Mapped Auto & 3PL Cluster • MIDC Phase II',
+      plugAndPlayGrade: 'Grade-A Plug-and-Play • Block A Operational',
+      sanctionedPowerMva: '8.5 MVA HT',
+      waterCapacityKld: '180 KLD + ZLD',
+      apronWidthM: '30m M40 Apron',
+      fireSystemSpec: 'NFPA-13 ESFR',
+      esgCertification: 'IGBC Platinum • 2.4 MW Solar',
+      baseRentPerSqftInr: 28,
+      camPerSqftInr: 3.5,
+      freightAccessSummary:
+        'Pre-commissioned industrial trunk utilities, FM2 laser-screeded slabs, and direct NH-60 / Mumbai–Pune Expressway freight access built for rapid 3PL, EV, and light-manufacturing go-live.',
+      utilities: [
+        {
+          label: 'High-Tension Power & Backup',
+          value: '22 kV / 11 kV Dual MSEDCL Feeder',
+          detail:
+            '8.5 MVA sanctioned park load with ring-main redundancy, 100% DG sync busbars, and 2.4 MW net-metered rooftop solar PV.',
+        },
+        {
+          label: 'Industrial Water & Effluent Trunk',
+          value: '180 KLD MIDC Supply + ZLD STP',
+          detail:
+            'Dedicated MIDC potable and process water lines, zero-liquid-discharge sewage treatment, rainwater recharge wells, and pre-piped ETP tie-in.',
+        },
+        {
+          label: 'Digital Fiber & Fleet Security',
+          value: 'Dual-Path Fiber + 80 MT Weighbridge',
+          detail:
+            'Redundant enterprise fiber ducts (Airtel, Tata, Jio), ANPR gate management, 80-tonne pitless weighbridge, and 24×7 perimeter CCTV.',
+        },
+        {
+          label: 'EV & Driver Amenities Zone',
+          value: 'Dedicated Fleet Bay & EV Chargers',
+          detail:
+            'Staging bays for 45+ forty-foot containers, heavy-truck & forklift EV charging stations, driver rest lounge, and first-aid center.',
+        },
+      ],
+      civilSpecs: [
+        {
+          label: 'Clear Eave & Ridge Height',
+          value: '12.5m Eave • 14.2m Ridge',
+          detail:
+            'Column-free 24m × 12m structural grid engineered for 6-tier VNA pallet racking and overhead crane rails on BTS pads.',
+        },
+        {
+          label: 'Industrial Slab & Floor Load',
+          value: '6.0 MT/sqm UDL • TR34 FM2',
+          detail:
+            'Laser-screeded steel-fiber-reinforced concrete slab rated for 8 MT point load under high-bay racking legs.',
+        },
+        {
+          label: 'Dock Geometry & Levellers',
+          value: '1 Dock / 8,500 sq.ft • 1.2m Raised',
+          detail:
+            '15-tonne electro-hydraulic dock levellers, insulated dock shelters, 30m heavy M40 concrete apron, and dedicated grade-level ramps.',
+        },
+        {
+          label: 'Thermal Envelope & Ventilation',
+          value: '50mm Insulation • 5 ACH Ridge Vent',
+          detail:
+            'Standing-seam Galvalume roofing, 4% diffused polycarbonate skylights, and continuous passive + mechanical ventilation.',
+        },
+      ],
+      compliances: [
+        {
+          title: 'MIDC Industrial Zoning & Allotment',
+          status: 'ready',
+          authority: 'MIDC Maharashtra',
+          detail:
+            'Approved industrial land use permitting 24×7 three-shift warehousing, logistics, and light manufacturing operations.',
+        },
+        {
+          title: 'NFPA-13 ESFR Fire NOC & Hydrant Ring',
+          status: 'ready',
+          authority: 'MIDC Fire Authority',
+          detail:
+            'Overhead ESFR sprinklers, 4.5 lakh litre static water tank, jockey/diesel pump room, and external yard hydrant ring.',
+        },
+        {
+          title: 'MPCB Consent to Establish (CTE) & ZLD',
+          status: 'ready',
+          authority: 'Maharashtra Pollution Control Board',
+          detail:
+            'Environmental compliance framework in place for non-polluting green/orange light assembly and 3PL operations.',
+        },
+        {
+          title: 'IGBC Platinum Green Logistics & PESO Readiness',
+          status: 'pre_certified',
+          authority: 'IGBC / PESO Standards',
+          detail:
+            'Pre-certified green building envelope with solar PV integration and optional PESO / cold-chain bay customization.',
+        },
+      ],
+    },
     name: 'Vayu Industrial & Logistics Park',
     developerName: 'Kinetix Industrial Funds (Sample)',
     tagline: 'Late-stage Grade-A warehousing park with Block A ready for immediate lease & Phase 2 BTS pads.',

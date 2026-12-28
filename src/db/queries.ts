@@ -21,6 +21,10 @@ function mapProject(data: RawDoc): ProjectDTO {
         (data.isDemo ? 'Illustrative Sample Visual' : 'Promoter-Supplied Assets'),
     ),
     masterplanMode: (data.masterplanMode as ProjectDTO['masterplanMode']) || 'aerial_concept',
+    corridorSlug: data.corridorSlug ? String(data.corridorSlug) : undefined,
+    industrialSpecs: data.industrialSpecs
+      ? (data.industrialSpecs as ProjectDTO['industrialSpecs'])
+      : undefined,
     name: String(data.name),
     developerName: String(data.developerName),
     tagline: String(data.tagline),

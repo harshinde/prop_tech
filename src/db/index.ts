@@ -22,24 +22,23 @@ export async function ensureSeeded(): Promise<void> {
       // Idempotently sync demo showcase metadata (lifecycleStage, provenance, sample RERA)
       const syncBatch = db.batch();
       for (const p of SEED_PROJECTS) {
-        syncBatch.set(
-          db.collection('projects').doc(p.id),
-          {
-            isDemo: p.isDemo,
-            lifecycleStage: p.lifecycleStage,
-            mediaProvenance: p.mediaProvenance,
-            masterplanMode: p.masterplanMode,
-            developerName: p.developerName,
-            tagline: p.tagline,
-            description: p.description,
-            reraNumber: p.reraNumber,
-            possessionTimeline: p.possessionTimeline,
-            totalAreaLabel: p.totalAreaLabel,
-            highlights: p.highlights,
-            progressTimeline: p.progressTimeline,
-          },
-          { merge: true },
-        );
+        const updateDoc: Record<string, unknown> = {
+          isDemo: p.isDemo,
+          lifecycleStage: p.lifecycleStage,
+          mediaProvenance: p.mediaProvenance,
+          masterplanMode: p.masterplanMode,
+          developerName: p.developerName,
+          tagline: p.tagline,
+          description: p.description,
+          reraNumber: p.reraNumber,
+          possessionTimeline: p.possessionTimeline,
+          totalAreaLabel: p.totalAreaLabel,
+          highlights: p.highlights,
+          progressTimeline: p.progressTimeline,
+        };
+        if (p.corridorSlug) updateDoc.corridorSlug = p.corridorSlug;
+        if (p.industrialSpecs) updateDoc.industrialSpecs = p.industrialSpecs;
+        syncBatch.set(db.collection('projects').doc(p.id), updateDoc, { merge: true });
       }
       await syncBatch.commit();
       seeded = true;
