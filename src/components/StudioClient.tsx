@@ -78,15 +78,32 @@ B-03,70000,sq.ft,28560000,North,on_hold,70x93 m`,
   },
 };
 
-export function StudioClient({ projectsBundle }: { projectsBundle: StudioProjectItem[] }) {
+export interface StudioCorridorContext {
+  slug: string;
+  name: string;
+  shortName: string;
+  state: string;
+  city: string;
+}
+
+export function StudioClient({
+  projectsBundle,
+  initialVertical,
+  corridorContext,
+}: {
+  projectsBundle: StudioProjectItem[];
+  initialVertical?: AssetType;
+  corridorContext?: StudioCorridorContext | null;
+}) {
   const router = useRouter();
   const { ensureAuthHeaders } = useAuth();
   const [tab, setTab] = useState<'ingest' | 'mapper'>('ingest');
 
   // AI Brochure Ingestion State
-  const [assetTypeHint, setAssetTypeHint] = useState<AssetType>('plotted_estate');
-  const [brochureText, setBrochureText] = useState(SAMPLE_BROCHURES.plotted_estate.brochure);
-  const [csvText, setCsvText] = useState(SAMPLE_BROCHURES.plotted_estate.csv);
+  const startingVertical: AssetType = initialVertical ?? 'plotted_estate';
+  const [assetTypeHint, setAssetTypeHint] = useState<AssetType>(startingVertical);
+  const [brochureText, setBrochureText] = useState(SAMPLE_BROCHURES[startingVertical].brochure);
+  const [csvText, setCsvText] = useState(SAMPLE_BROCHURES[startingVertical].csv);
   const [extracting, setExtracting] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [draft, setDraft] = useState<Record<string, unknown> | null>(null);
@@ -260,6 +277,24 @@ export function StudioClient({ projectsBundle }: { projectsBundle: StudioProject
           </div>
         </div>
       </header>
+
+      {corridorContext && (
+        <div className="border-b border-emerald-200 bg-emerald-50/90">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-emerald-950 sm:px-6">
+            <span>
+              <strong>Corridor Context Loaded:</strong> {corridorContext.name} (
+              {corridorContext.city}, {corridorContext.state}) —{' '}
+              <strong>{ASSET_TYPE_META[assetTypeHint].label}</strong> template ready below.
+            </span>
+            <Link
+              href={`/corridors/${corridorContext.slug}`}
+              className="font-semibold text-emerald-900 underline underline-offset-4"
+            >
+              ← Back to {corridorContext.shortName} Brief
+            </Link>
+          </div>
+        </div>
+      )}
 
       <main className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
         {tab === 'ingest' ? (

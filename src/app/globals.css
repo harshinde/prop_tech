@@ -15,12 +15,15 @@
   --status-hold: #b45309;
   --status-sold: #b91c1c;
   --status-upcoming: #475569;
+  --font-serif-family: 'Instrument Serif', Georgia, Cambria, serif;
+  --font-sans-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @theme inline {
-  --font-serif: var(--font-serif);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif-family);
+  --font-sans: var(--font-sans-family);
+  --font-mono: var(--font-mono-family);
 }
 
 html {

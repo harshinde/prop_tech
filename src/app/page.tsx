@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { getAllProjectsWithSummary, getAllChannelPartners } from '@/db/queries';
 import { ASSET_TYPE_META, LIFECYCLE_STAGE_META, formatInrCompact } from '@/lib/types';
+import { CORRIDOR_BRIEFS, NATIONAL_IILB_HIGHLIGHTS } from '@/lib/corridors';
 import { AuthButton } from '@/components/AuthButton';
 import { LayoutPitchLogo } from '@/components/LayoutPitchLogo';
 import { PlatformHeroShowcase } from '@/components/PlatformHeroShowcase';
@@ -27,7 +28,7 @@ export default async function HomePage() {
   ]);
 
   // Keep the B2B Home Page strictly curated to 3 stage-diverse reference examples
-  // (Early-Stage CAD, Mid-Stage Launch, Late-Stage Ready) — never an unbounded consumer portal.
+  // (Early-Stage CAD, Mid-Stage Launch, Late-Stage Ready) — dedicated client launches live in Studio.
   const stageOrder = { early_stage: 0, mid_stage: 1, late_stage: 2 } as const;
   const featuredDemos = projects
     .filter((p) => p.isDemo)
@@ -51,6 +52,13 @@ export default async function HomePage() {
           </Link>
 
           <nav className="flex items-center gap-2">
+            <Link
+              href="/corridors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
+            >
+              <Compass className="h-3.5 w-3.5 text-[#15803D]" />
+              Corridors
+            </Link>
             <AuthButton />
             <Link
               href="/studio"
@@ -221,23 +229,23 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Studio Conversion Banner — Keeping Customer Projects Private & Isolated */}
+        {/* Studio Conversion Banner — Dedicated Brand Workspace */}
         <section className="rounded-3xl border border-[var(--border-hairline)] bg-[#151412] p-8 text-[#F6F4EF] sm:p-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8 space-y-3">
               <div className="flex flex-wrap items-center gap-3">
                 <LayoutPitchLogo theme="dark" size="sm" />
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-300">
-                  Private Launch Workspace • Zero Competitor Clutter
+                  Dedicated Brand Workspace • Full Data Ownership
                 </span>
               </div>
               <h2 className="font-serif text-3xl text-white sm:text-4xl">
                 Bring your own CAD plans, drone photos, and inventory sheet.
               </h2>
               <p className="max-w-2xl text-sm leading-relaxed text-[#D6D3CD]">
-                LayoutPitch is never a public listing directory where your buyers see rival builders.
-                Every campaign you build in Pitch Studio publishes to its own isolated live URL for
-                WhatsApp, ads, and Channel Partners—keeping your brand and demand data 100% yours.
+                Every campaign you build in LayoutPitch Studio publishes to its own dedicated live
+                URL for WhatsApp, ads, and Channel Partners—keeping your brand experience and buyer
+                demand intelligence 100% yours.
               </p>
             </div>
             <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
@@ -259,6 +267,53 @@ export default async function HomePage() {
                 </Link>
               )}
             </div>
+          </div>
+        </section>
+
+        {/* India Growth Corridor Intelligence Briefs (DPIIT / IILB Context -> Studio Funnel) */}
+        <section className="space-y-6 border-t border-[var(--border-hairline)] pt-12">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#15803D]">
+                Corridor Intelligence • {NATIONAL_IILB_HIGHLIGHTS.mappedParks} Mapped Parks •{' '}
+                {NATIONAL_IILB_HIGHLIGHTS.availableHectares} Open
+              </p>
+              <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)] sm:text-4xl">
+                India Industrial &amp; Growth Corridor Briefs
+              </h2>
+            </div>
+            <Link
+              href="/corridors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
+            >
+              Explore All Corridors <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {CORRIDOR_BRIEFS.map((corridor) => (
+              <Link
+                key={corridor.slug}
+                href={`/corridors/${corridor.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-white p-5 transition hover:border-[#151412]/40"
+              >
+                <div>
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                    <MapPin className="h-3 w-3 text-[#15803D]" />
+                    {corridor.state}
+                  </span>
+                  <h3 className="mt-1.5 font-serif text-xl text-[var(--ink-primary)] group-hover:text-[#15803D] transition">
+                    {corridor.shortName}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    {corridor.headline}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-primary)]">
+                  Open Brief &amp; Map <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
 

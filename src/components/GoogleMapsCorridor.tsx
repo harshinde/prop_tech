@@ -21,6 +21,11 @@ import {
 } from 'lucide-react';
 import type { ProjectDTO, ProjectLandmark } from '@/lib/types';
 
+export type CorridorMapSubject = Pick<
+  ProjectDTO,
+  'name' | 'lat' | 'lng' | 'microMarket' | 'city' | 'landmarks'
+>;
+
 function LandmarkIcon({ category }: { category: ProjectLandmark['category'] }) {
   switch (category) {
     case 'airport':
@@ -42,7 +47,7 @@ function LiveGoogleMapCanvas({
   selectedLandmark,
   onSelectLandmark,
 }: {
-  project: ProjectDTO;
+  project: CorridorMapSubject;
   apiKey: string;
   selectedLandmark: ProjectLandmark | null;
   onSelectLandmark: (lm: ProjectLandmark | null) => void;
@@ -173,7 +178,7 @@ export function GoogleMapsCorridor({
   project,
   onLandmarkClick,
 }: {
-  project: ProjectDTO;
+  project: CorridorMapSubject;
   onLandmarkClick?: (landmarkId: string) => void;
 }) {
   const apiKey = (process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '').trim();
