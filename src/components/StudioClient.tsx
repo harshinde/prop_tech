@@ -13,6 +13,8 @@ import {
   Save,
   CheckCircle2,
   ExternalLink,
+  Inbox,
+  MessageCircle,
 } from 'lucide-react';
 import {
   ASSET_TYPE_META,
@@ -86,6 +88,24 @@ export interface StudioCorridorContext {
   city: string;
 }
 
+interface B2BInquiryItem {
+  id: string;
+  referenceCode: string;
+  name: string;
+  role: string;
+  companyName: string;
+  projectOrPortfolio: string;
+  city: string;
+  contactPhone: string;
+  contactEmail: string;
+  track: string;
+  corridorSlug: string;
+  sourcePath: string;
+  notes: string;
+  status: string;
+  createdAt: string;
+}
+
 export function StudioClient({
   projectsBundle,
   initialVertical,
@@ -97,7 +117,37 @@ export function StudioClient({
 }) {
   const router = useRouter();
   const { ensureAuthHeaders } = useAuth();
-  const [tab, setTab] = useState<'ingest' | 'mapper'>('ingest');
+  const [tab, setTab] = useState<'ingest' | 'mapper' | 'inquiries'>('ingest');
+
+  // Admin Inbound B2B Inquiries State
+  const [inquiries, setInquiries] = useState<B2BInquiryItem[]>([]);
+  const [loadingInquiries, setLoadingInquiries] = useState(false);
+  const [inquiriesError, setInquiriesError] = useState<string | null>(null);
+
+  async function loadInquiries() {
+    setLoadingInquiries(true);
+    setInquiriesError(null);
+    try {
+      const headers = await ensureAuthHeaders();
+      if (!headers) {
+        setInquiriesError('Sign in with your admin Google account to view inbound inquiries.');
+        return;
+      }
+      const res = await fetch('/api/inquiries', { headers });
+      const data = await res.json();
+      if (!res.ok) {
+        setInquiriesError(data.error || 'Sign in with your admin Google account to view inquiries.');
+        return;
+      }
+      setInquiries(data.inquiries || []);
+    } catch (err) {
+      setInquiriesError(
+        err instanceof Error ? err.message : 'Unable to load inquiries right now.',
+      );
+    } finally {
+      setLoadingInquiries(false);
+    }
+  }
 
   // AI Brochure Ingestion State
   const startingVertical: AssetType = initialVertical ?? 'plotted_estate';
@@ -271,7 +321,19 @@ export function StudioClient({
                   tab === 'mapper' ? 'bg-[#151412] text-white' : 'text-[var(--ink-secondary)]'
                 }`}
               >
-                <Pentagon className="h-3.5 w-3.5" /> 2. Masterplan Polygon Mapper
+                <Pentagon className="h-3.5 w-3.5" /> 2. Polygon Mapper
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTab('inquiries');
+                  loadInquiries();
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  tab === 'inquiries' ? 'bg-[#151412] text-white' : 'text-[var(--ink-secondary)]'
+                }`}
+              >
+                <Inbox className="h-3.5 w-3.5" /> 3. B2B Inquiries
               </button>
             </div>
           </div>
@@ -462,7 +524,7 @@ export function StudioClient({
               )}
             </div>
           </div>
-        ) : (
+        ) : tab === 'mapper' ? (
           /* Visual Interactive Polygon Mapper */
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-4">
@@ -614,6 +676,140 @@ export function StudioClient({
                 </svg>
               </div>
             </div>
+          </div>
+        ) : (
+          /* Admin Inbound B2B Inquiries Inbox */
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-[var(--border-hairline)] bg-white p-6">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#15803D]">
+                  Admin Lead Inbox • Pricing &amp; Corridor Funnel
+                </p>
+                <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)]">
+                  Inbound B2B Pilot &amp; Demo Inquiries
+                </h2>
+                <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+                  Live developer, mandate house, IPC, and channel partner requests submitted via{' '}
+                  <Link href="/pricing" className="font-semibold text-[var(--ink-primary)] underline">
+                    /pricing
+                  </Link>
+                  .
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={loadInquiries}
+                disabled={loadingInquiries}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#151412] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2c2a27] disabled:opacity-60"
+              >
+                <Inbox className="h-3.5 w-3.5" />
+                {loadingInquiries ? 'Refreshing...' : 'Refresh Inquiries'}
+              </button>
+            </div>
+
+            {inquiriesError ? (
+              <div
+                role="alert"
+                className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-950"
+              >
+                <p className="font-semibold">{inquiriesError}</p>
+                <p className="mt-1 text-xs text-amber-900">
+                  Use the <strong>Sign in with Google</strong> button in the header with your admin
+                  account, then click <strong>Refresh Inquiries</strong>.
+                </p>
+              </div>
+            ) : loadingInquiries && inquiries.length === 0 ? (
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-10 text-center text-xs text-[var(--ink-muted)]">
+                Loading inbound B2B inquiries...
+              </div>
+            ) : inquiries.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-[var(--border-hairline)] bg-white p-10 text-center">
+                <Inbox className="mx-auto h-7 w-7 text-[var(--ink-muted)]" />
+                <h3 className="mt-2 font-serif text-2xl text-[var(--ink-primary)]">
+                  Ready for Your First Inbound Inquiry
+                </h3>
+                <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+                  Share{' '}
+                  <Link href="/pricing" className="font-semibold underline">
+                    /pricing
+                  </Link>{' '}
+                  or any Corridor Brief—every submitted request appears here automatically.
+                </p>
+              </div>
+            ) : (
+              <div className="grid gap-4">
+                {inquiries.map((inq) => {
+                  const cleanPhone = inq.contactPhone.replace(/[^\d]/g, '');
+                  const waHref = cleanPhone
+                    ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+                        `Hi ${inq.name}, thanks for reaching out to LayoutPitch regarding ${inq.companyName}. Happy to walk you through a live interactive preview!`,
+                      )}`
+                    : null;
+                  return (
+                    <article
+                      key={inq.id}
+                      className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5 shadow-xs"
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-xs font-bold text-[#15803D]">
+                              {inq.referenceCode}
+                            </span>
+                            <span className="rounded-full bg-[#FAF9F6] border border-[var(--border-hairline)] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[var(--ink-primary)]">
+                              {inq.track.replace('_', ' ')}
+                            </span>
+                            <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-900">
+                              {inq.role.replace('_', ' ')}
+                            </span>
+                          </div>
+                          <h3 className="font-serif text-2xl text-[var(--ink-primary)]">
+                            {inq.name} — {inq.companyName}
+                          </h3>
+                          <p className="text-xs text-[var(--ink-secondary)]">
+                            {inq.city}
+                            {inq.projectOrPortfolio ? ` • ${inq.projectOrPortfolio}` : ''}
+                            {inq.sourcePath ? ` • Source: ${inq.sourcePath}` : ''}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          {waHref && (
+                            <a
+                              href={waHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 transition"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5" />
+                              WhatsApp {inq.contactPhone}
+                            </a>
+                          )}
+                          {inq.contactEmail && (
+                            <a
+                              href={`mailto:${inq.contactEmail}`}
+                              className="rounded-full border border-[var(--border-hairline)] bg-[#FAF9F6] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                            >
+                              {inq.contactEmail}
+                            </a>
+                          )}
+                        </div>
+                      </div>
+
+                      {inq.notes && (
+                        <p className="mt-3 rounded-xl bg-[#FAF9F6] p-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                          {inq.notes}
+                        </p>
+                      )}
+
+                      <p className="mt-3 font-mono text-[10px] text-[var(--ink-muted)]">
+                        Submitted: {new Date(inq.createdAt).toLocaleString('en-IN')}
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
       </main>

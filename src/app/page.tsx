@@ -54,10 +54,16 @@ export default async function HomePage() {
           <nav className="flex items-center gap-2">
             <Link
               href="/corridors"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
+              className="hidden items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition sm:inline-flex"
             >
               <Compass className="h-3.5 w-3.5 text-[#15803D]" />
               Corridors
+            </Link>
+            <Link
+              href="/pricing"
+              className="inline-flex items-center rounded-full border border-[var(--border-hairline)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
+            >
+              Pricing
             </Link>
             <AuthButton />
             <Link
@@ -250,11 +256,17 @@ export default async function HomePage() {
             </div>
             <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
               <Link
-                href="/studio"
+                href="/pricing?source=/#inquire"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#151412] hover:bg-[#EAE6DE] transition lg:w-auto"
               >
                 <Sparkles className="h-4 w-4" />
-                Open AI Pitch Studio
+                Request a Demo of Your Project
+              </Link>
+              <Link
+                href="/studio"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white hover:bg-white/15 transition lg:w-auto"
+              >
+                Open AI Pitch Studio <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
               {workspaceProjects.length > 0 && (
                 <Link

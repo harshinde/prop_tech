@@ -49,6 +49,12 @@ export default function CorridorsIndexPage() {
               <Compass className="h-3.5 w-3.5 text-[#15803D]" />
               Corridors
             </Link>
+            <Link
+              href="/pricing"
+              className="inline-flex items-center rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
+            >
+              Pricing
+            </Link>
             <AuthButton />
             <Link
               href="/studio"

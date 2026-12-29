@@ -102,10 +102,16 @@ export default async function CorridorBriefPage({
           <nav className="flex items-center gap-2">
             <Link
               href="/corridors"
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+              className="hidden items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] sm:inline-flex"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               All Corridors
+            </Link>
+            <Link
+              href={`/pricing?corridor=${corridor.slug}&source=/corridors/${corridor.slug}#inquire`}
+              className="inline-flex items-center rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+            >
+              Pricing
             </Link>
             <AuthButton />
             <Link
@@ -225,15 +231,22 @@ export default async function CorridorBriefPage({
 
             <div className="mt-6 space-y-2.5">
               <Link
-                href={studioHref}
+                href={`/pricing?track=launch_pilot&corridor=${corridor.slug}&source=/corridors/${corridor.slug}#inquire`}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-semibold text-[#151412] hover:bg-[#EAE6DE] transition"
               >
                 <Sparkles className="h-4 w-4" />
+                Request a {corridor.shortName} Pilot Demo
+              </Link>
+              <Link
+                href={studioHref}
+                className="flex w-full items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/15 transition"
+              >
                 {corridor.conversionCtaButton}
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href={`/pitch/${corridor.sampleShowcaseSlug}`}
-                className="flex w-full items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-xs font-medium text-[#F6F4EF] hover:bg-white/10 transition"
+                className="flex w-full items-center justify-center gap-1.5 rounded-full border border-white/15 bg-transparent px-4 py-2 text-[11px] font-medium text-[#D6D3CD] hover:bg-white/5 transition"
               >
                 Preview {corridor.sampleShowcaseLabel.split(' (')[0]} Sample
                 <ArrowUpRight className="h-3.5 w-3.5" />
