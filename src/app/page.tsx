@@ -362,6 +362,30 @@ export default async function HomePage() {
             </p>
           </div>
         </section>
+
+        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-8 text-xs text-[var(--ink-muted)]">
+          <div className="flex items-center gap-3">
+            <LayoutPitchLogo size="sm" />
+            <span>© {new Date().getFullYear()} LayoutPitch</span>
+          </div>
+          <nav className="flex flex-wrap items-center gap-5">
+            <Link href="/corridors" className="hover:text-[var(--ink-primary)]">
+              Corridors
+            </Link>
+            <Link href="/pricing" className="hover:text-[var(--ink-primary)]">
+              Pricing
+            </Link>
+            <Link href="/studio" className="hover:text-[var(--ink-primary)]">
+              Studio
+            </Link>
+            <Link href="/privacy" className="hover:text-[var(--ink-primary)]">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-[var(--ink-primary)]">
+              Terms of Service
+            </Link>
+          </nav>
+        </footer>
       </main>
     </div>
   );
