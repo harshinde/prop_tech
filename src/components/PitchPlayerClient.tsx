@@ -189,62 +189,133 @@ export function PitchPlayerClient({
     `${project.reraPortalUrl}?rera=${project.reraNumber}`,
   )}`;
 
+  const cpInitials = activeCp
+    ? activeCp.agencyName
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0]?.toUpperCase() || '')
+        .join('')
+    : '';
+  const cpFirstName = activeCp ? activeCp.name.split(/\s+/)[0] : '';
+  const cpDirectWhatsAppHref = activeCp
+    ? `https://wa.me/${activeCp.whatsappNumber.replace(/[^\d]/g, '')}?text=${encodeURIComponent(
+        `Hi ${cpFirstName}, I'm viewing ${project.name} (${project.microMarket}, ${project.city}) on your interactive pitch link and would like to discuss available units.`,
+      )}`
+    : '';
+
   return (
     <div className="min-h-screen pb-28">
-      {/* Sticky Architectural Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[#F6F4EF]/90 backdrop-blur-md">
+      {/* Sticky Architectural Top Navigation — Closed Co-Branded Header on /p/[cpSlug] */}
+      <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[#F6F4EF]/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3 min-w-0">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Hub
-            </Link>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="truncate font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
-                  {project.name}
+          {activeCp ? (
+            <>
+              {/* Balanced Project × Agency Lockup (zero platform/SaaS chrome) */}
+              <div className="flex items-center gap-3 min-w-0">
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#151412] font-mono text-xs font-bold tracking-wider text-white"
+                >
+                  {cpInitials}
                 </span>
-                <span className="hidden sm:inline-block rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
-                  {meta.shortLabel}
-                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span className="truncate font-sans text-base font-semibold tracking-[-0.01em] text-[var(--ink-primary)] sm:text-lg">
+                      {project.name}
+                    </span>
+                    <span className="text-xs font-medium text-[var(--ink-muted)]">×</span>
+                    <span className="truncate text-xs font-semibold text-[#15803D] sm:text-sm">
+                      {activeCp.agencyName}
+                    </span>
+                  </div>
+                  <p className="truncate text-[11px] text-[var(--ink-muted)]">
+                    Presented by {activeCp.name} • RERA Verified Advisor
+                  </p>
+                </div>
               </div>
-              <p className="truncate text-[11px] text-[var(--ink-muted)]">
-                {project.developerName} • {project.microMarket}
-              </p>
-            </div>
-          </div>
 
-          <div className="flex items-center gap-2">
-            <AuthButton />
-            <button
-              type="button"
-              onClick={() => cpModalRef.current?.showModal()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
-            >
-              <Share2 className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">CP Co-Brand Link</span>
-            </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openWhatsAppShare(activeCp)}
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
+                >
+                  <Share2 className="h-3.5 w-3.5" />
+                  Share Pitch
+                </button>
+                <a
+                  href={cpDirectWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#15803d] px-4 py-2 text-xs font-semibold text-white hover:bg-[#166534] transition"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>WhatsApp {cpFirstName}</span>
+                </a>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Hub
+                </Link>
+                <Link
+                  href="/studio"
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
+                >
+                  Studio
+                </Link>
+                <div className="min-w-0 pl-1">
+                  <div className="flex items-center gap-2">
+                    <span className="truncate font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
+                      {project.name}
+                    </span>
+                    <span className="hidden sm:inline-block rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
+                      {meta.shortLabel}
+                    </span>
+                  </div>
+                  <p className="truncate text-[11px] text-[var(--ink-muted)]">
+                    {project.developerName} • {project.microMarket}
+                  </p>
+                </div>
+              </div>
 
-            <button
-              type="button"
-              onClick={() => openWhatsAppShare(activeCp)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#15803d] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#166534] transition"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Share on WhatsApp</span>
-            </button>
+              <div className="flex items-center gap-2">
+                <AuthButton />
+                <button
+                  type="button"
+                  onClick={() => cpModalRef.current?.showModal()}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
+                >
+                  <Share2 className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">CP Co-Brand Link</span>
+                </button>
 
-            <Link
-              href={`/dashboard/${project.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#151412] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2c2a27] transition"
-            >
-              <BarChart3 className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">Demand Dashboard</span>
-            </Link>
-          </div>
+                <button
+                  type="button"
+                  onClick={() => openWhatsAppShare(null)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#15803d] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#166534] transition"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Share on WhatsApp</span>
+                </button>
+
+                <Link
+                  href={`/dashboard/${project.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#151412] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2c2a27] transition"
+                >
+                  <BarChart3 className="h-3.5 w-3.5" />
+                  <span className="hidden md:inline">Demand Dashboard</span>
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </header>
 
@@ -257,30 +328,14 @@ export function PitchPlayerClient({
               Renderings and sample RERA details are for illustrative purposes only. Client
               campaigns run on promoter-verified drone surveys &amp; sanctioned architect layouts.
             </span>
-            <Link
-              href="/studio"
-              className="shrink-0 font-semibold text-amber-950 underline underline-offset-4"
-            >
-              Upload Your Real Project →
-            </Link>
-          </div>
-        </div>
-      )}
-
-      {/* Active CP Attribution Notice Banner (when opened via /p/[cpSlug]) */}
-      {activeCp && (
-        <div className="border-b border-emerald-200 bg-emerald-50/90">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs text-emerald-950 sm:px-6">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-emerald-700" />
-              <span>
-                Co-Branded Partner Pitch by <strong>{activeCp.name}</strong> ({activeCp.agencyName})
-                • RERA Agent: <code className="font-mono">{activeCp.reraAgentId}</code>
-              </span>
-            </div>
-            <span className="font-mono text-[11px] text-emerald-800">
-              45-Day First-Touch Attribution Protected
-            </span>
+            {!activeCp && (
+              <Link
+                href="/studio"
+                className="shrink-0 font-semibold text-amber-950 underline underline-offset-4"
+              >
+                Upload Your Real Project →
+              </Link>
+            )}
           </div>
         </div>
       )}
@@ -289,7 +344,7 @@ export function PitchPlayerClient({
         {/* SECTION 1: Editorial Hero + Vision Reveal */}
         <section className="space-y-8">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-7 xl:col-span-8">
               <p className="tp-eyebrow text-[var(--ink-muted)]">
                 {meta.label} • {project.city}, {project.state}
               </p>
@@ -301,24 +356,66 @@ export function PitchPlayerClient({
               </p>
             </div>
 
-            <div className="flex flex-col gap-2 rounded-2xl border border-[var(--border-hairline)] bg-white p-4 lg:col-span-4">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-[var(--ink-muted)]">
-                  Live Inventory Sync
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
-                  <span className="h-2 w-2 rounded-full bg-emerald-600" />
-                  {availableUnits} of {units.length} Available
-                </span>
-              </div>
-              <p className="text-sm font-medium text-[var(--ink-primary)]">
-                {project.totalAreaLabel}
-              </p>
-              <div className="flex items-center justify-between border-t border-[var(--border-hairline)] pt-2 text-xs text-[var(--ink-secondary)]">
-                <span>Possession: {project.possessionTimeline}</span>
-                <a href="#masterplan" className="font-semibold text-[#151412] underline underline-offset-4">
-                  Explore {meta.unitPlural} ↓
-                </a>
+            <div className="space-y-3 lg:col-span-5 xl:col-span-4">
+              {/* Above-the-Fold Co-Branded Advisor Presentation Card (on /p/[cpSlug]) */}
+              {activeCp && (
+                <div className="rounded-2xl border border-emerald-200 bg-white p-5 shadow-xs space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-900 font-mono text-sm font-bold text-white">
+                        {cpInitials}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-semibold text-emerald-800">
+                          Presented Exclusively By
+                        </p>
+                        <p className="truncate font-sans text-base font-semibold text-[var(--ink-primary)]">
+                          {activeCp.agencyName}
+                        </p>
+                        <p className="truncate text-xs text-[var(--ink-secondary)]">
+                          {activeCp.name} • Direct Advisory Desk
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3 text-xs">
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-emerald-900">
+                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
+                      RERA {activeCp.reraAgentId}
+                    </span>
+                    <a
+                      href={cpDirectWhatsAppHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#15803d] underline underline-offset-4 hover:text-[#166534]"
+                    >
+                      Message {cpFirstName} →
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {/* Live Inventory Sync Card */}
+              <div className="flex flex-col gap-2 rounded-2xl border border-[var(--border-hairline)] bg-white p-4">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-[var(--ink-muted)]">
+                    Live Inventory Sync
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+                    <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                    {availableUnits} of {units.length} Available
+                  </span>
+                </div>
+                <p className="text-sm font-medium text-[var(--ink-primary)]">
+                  {project.totalAreaLabel}
+                </p>
+                <div className="flex items-center justify-between border-t border-[var(--border-hairline)] pt-2 text-xs text-[var(--ink-secondary)]">
+                  <span>Possession: {project.possessionTimeline}</span>
+                  <a href="#masterplan" className="font-semibold text-[#151412] underline underline-offset-4">
+                    Explore {meta.unitPlural} ↓
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -442,22 +539,43 @@ export function PitchPlayerClient({
             <p className="mt-3 text-sm leading-[1.7] text-[var(--ink-secondary)]">
               {project.description}
             </p>
-            <div className="mt-6 rounded-xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-4">
-              <p className="text-xs font-semibold text-[var(--ink-primary)]">
-                Want to benchmark demand or update live availability?
-              </p>
-              <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-                Open the Developer Campaign Dashboard to inspect the real-time unit heatmap and
-                immutable CP lead-lock ledger.
-              </p>
-              <Link
-                href={`/dashboard/${project.slug}`}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#151412] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#2c2a27]"
-              >
-                <BarChart3 className="h-3.5 w-3.5" />
-                Open Demand Heatmap Dashboard
-              </Link>
-            </div>
+            {activeCp ? (
+              <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2.5">
+                <p className="text-xs font-semibold text-emerald-950">
+                  Private Walkthrough &amp; Unit Shortlisting
+                </p>
+                <p className="text-xs leading-relaxed text-emerald-900">
+                  Connect directly with <strong>{activeCp.name}</strong> ({activeCp.agencyName}) for
+                  site-visit scheduling, payment schedules, and RERA documentation.
+                </p>
+                <a
+                  href={cpDirectWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#15803d] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#166534]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  WhatsApp {cpFirstName} Directly
+                </a>
+              </div>
+            ) : (
+              <div className="mt-6 rounded-xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-4">
+                <p className="text-xs font-semibold text-[var(--ink-primary)]">
+                  Want to benchmark demand or update live availability?
+                </p>
+                <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+                  Open the Developer Campaign Dashboard to inspect the real-time unit heatmap and
+                  immutable CP lead-lock ledger.
+                </p>
+                <Link
+                  href={`/dashboard/${project.slug}`}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#151412] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#2c2a27]"
+                >
+                  <BarChart3 className="h-3.5 w-3.5" />
+                  Open Demand Heatmap Dashboard
+                </Link>
+              </div>
+            )}
           </div>
 
           <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 lg:col-span-7">

@@ -758,10 +758,20 @@ export function StudioClient({
             {persona && (
               <button
                 type="button"
-                onClick={() => setShowPersonaPicker((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]"
+                onClick={() => {
+                  setView('workspace');
+                  setShowPersonaPicker((prev) => !prev);
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                  showPersonaPicker
+                    ? 'border-[#151412] bg-[#151412] text-white'
+                    : 'border-[var(--border-hairline)] bg-white text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]'
+                }`}
               >
-                Role: <span className="text-[var(--ink-primary)]">{personaMeta?.title}</span>
+                <Users className="h-3.5 w-3.5 text-[#15803D]" />
+                <span>
+                  {showPersonaPicker ? 'Close Role Picker' : `Switch Role (${personaMeta?.title})`}
+                </span>
               </button>
             )}
 

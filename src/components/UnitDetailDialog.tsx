@@ -367,6 +367,9 @@ export function UnitDetailDialog({
                         `• Facing: ${unit.facing} • ${unit.roadWidth}`,
                         `• ${project.assetType === 'industrial_park' ? 'Annual Lease' : 'Price Guide'}: ${formatInrCompact(unit.priceInr)} (${unit.rateLabel})`,
                         `• RERA: ${project.reraNumber}`,
+                        ...(activeCp
+                          ? [`• Presented by: ${activeCp.name}, ${activeCp.agencyName} (RERA ${activeCp.reraAgentId})`]
+                          : []),
                         `• Live Masterplan: ${pitchUrl}`,
                       ];
                       window.open(

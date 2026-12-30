@@ -17,13 +17,20 @@ export async function generateMetadata({
   ]);
   if (!bundle) return { title: 'Project Not Found — LayoutPitch' };
 
+  const cpAgency = cp ? cp.agencyName : 'Verified Partner';
+  const cpSubtitle = cp
+    ? `Curated by ${cp.name} (RERA Verified: ${cp.reraAgentId}) • Live interactive masterplan, unit availability & instant cost sheets in ${bundle.project.microMarket}, ${bundle.project.city}.`
+    : `${bundle.project.tagline} Live interactive availability & verified RERA disclosures.`;
+
   return {
-    title: `${bundle.project.name} — Presented by ${cp ? cp.agencyName : 'Verified Partner'} | LayoutPitch`,
-    description: `${bundle.project.tagline} Live interactive availability & verified RERA disclosures.`,
+    title: `${bundle.project.name} — Presented by ${cpAgency}`,
+    description: cpSubtitle,
     openGraph: {
-      title: `${bundle.project.name} | ${cp ? cp.agencyName : bundle.project.developerName}`,
-      description: bundle.project.tagline,
+      siteName: cpAgency,
+      title: `${bundle.project.name} — Presented by ${cpAgency}`,
+      description: cpSubtitle,
       images: [bundle.project.afterImageUrl],
+      type: 'website',
     },
   };
 }
