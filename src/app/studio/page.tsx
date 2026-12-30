@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
-import { getAllProjectsWithSummary, getProjectBundleBySlug } from '@/db/queries';
+import {
+  getAllChannelPartners,
+  getAllProjectsWithSummary,
+  getProjectBundleBySlug,
+} from '@/db/queries';
 import { getCorridorBySlug } from '@/lib/corridors';
 import type { AssetType } from '@/lib/types';
 import { StudioClient } from '@/components/StudioClient';
@@ -19,9 +23,10 @@ export default async function StudioPage({
 }: {
   searchParams: Promise<{ vertical?: string; corridor?: string }>;
 }) {
-  const [{ vertical, corridor }, summaries] = await Promise.all([
+  const [{ vertical, corridor }, summaries, channelPartners] = await Promise.all([
     searchParams,
     getAllProjectsWithSummary(),
+    getAllChannelPartners(),
   ]);
 
   const initialVertical =
@@ -44,11 +49,12 @@ export default async function StudioPage({
   );
   const projectsBundle = bundles
     .filter((b): b is NonNullable<typeof b> => Boolean(b))
-    .map((b) => ({ project: b.project, units: b.units }));
+    .map((b) => ({ project: b.project, units: b.units, ownerId: b.ownerId }));
 
   return (
     <StudioClient
       projectsBundle={projectsBundle}
+      channelPartners={channelPartners}
       initialVertical={initialVertical}
       corridorContext={corridorContext}
     />
