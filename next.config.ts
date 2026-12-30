@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  skipTrailingSlashRedirect: true,
   async rewrites() {
     return [
       {
@@ -27,6 +28,14 @@ const nextConfig: NextConfig = {
       {
         source: "/__/firebase/init.json",
         destination: "https://layoutpitch-prod.firebaseapp.com/__/firebase/init.json",
+      },
+      {
+        source: "/ingest/static/:path*",
+        destination: "https://us-assets.i.posthog.com/static/:path*",
+      },
+      {
+        source: "/ingest/:path*",
+        destination: "https://us.i.posthog.com/:path*",
       },
     ];
   },

@@ -24,6 +24,7 @@ import {
   type UnitDTO,
 } from '@/lib/types';
 import { useAuth } from './AuthProvider';
+import { captureEvent } from '@/lib/analytics';
 
 interface UnitDetailDialogProps {
   project: ProjectDTO;
@@ -181,6 +182,14 @@ export function UnitDetailDialog({
       }
 
       setReceipt(data);
+      captureEvent('lead_lock_submitted', {
+        project_slug: project.slug,
+        unit_code: unit.code,
+        intent_type: intentType,
+        buyer_type: buyerType,
+        cp_slug: activeCp?.slug ?? null,
+        gate_pass_code: data.gatePassCode,
+      });
       onLeadSubmitted?.();
     } catch {
       setErrorMsg('Network error. Please retry.');

@@ -41,6 +41,7 @@ import { AuthButton } from './AuthButton';
 import { useAuth } from './AuthProvider';
 import { LayoutPitchMark } from './LayoutPitchLogo';
 import { Breadcrumbs, type BreadcrumbItem } from './Breadcrumbs';
+import { captureEvent } from '@/lib/analytics';
 
 export type StudioPersona = 'developer' | 'mandate_house' | 'channel_partner';
 
@@ -321,6 +322,7 @@ export function StudioClient({
     setPersona(next);
     setShowPersonaPicker(false);
     setView('workspace');
+    captureEvent('studio_persona_selected', { persona: next });
     try {
       window.localStorage.setItem(PERSONA_STORAGE_KEY, next);
     } catch {}
@@ -524,6 +526,13 @@ export function StudioClient({
       }
 
       setPublishedSlug(data.slug);
+      captureEvent('studio_project_published', {
+        project_slug: data.slug,
+        asset_type: assetType,
+        unit_count: parsedWizardUnits.length,
+        has_custom_masterplan: Boolean(uploadedPlanDataUrl),
+        persona,
+      });
       router.refresh();
     } finally {
       setPublishing(false);

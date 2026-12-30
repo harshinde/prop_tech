@@ -31,6 +31,7 @@ import { UnitDetailDialog } from './UnitDetailDialog';
 import { AuthButton } from './AuthButton';
 import { useAuth } from './AuthProvider';
 import { Breadcrumbs } from './Breadcrumbs';
+import { captureEvent } from '@/lib/analytics';
 
 interface PitchPlayerClientProps {
   initialProject: ProjectDTO;
@@ -66,6 +67,13 @@ export function PitchPlayerClient({
 
   const trackEvent = useCallback(
     (eventType: string, unitId?: string) => {
+      captureEvent(eventType, {
+        project_slug: project.slug,
+        asset_type: project.assetType,
+        is_demo: project.isDemo,
+        cp_slug: activeCp?.slug ?? null,
+        unit_id: unitId ?? null,
+      });
       fetch('/api/telemetry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -77,7 +85,7 @@ export function PitchPlayerClient({
         }),
       }).catch(() => {});
     },
-    [project.id, activeCp?.slug],
+    [project.id, project.slug, project.assetType, project.isDemo, activeCp?.slug],
   );
 
   useEffect(() => {

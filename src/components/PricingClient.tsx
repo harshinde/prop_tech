@@ -18,6 +18,7 @@ import {
 import { LayoutPitchLogo } from './LayoutPitchLogo';
 import { AuthButton } from './AuthButton';
 import { Breadcrumbs } from './Breadcrumbs';
+import { captureEvent } from '@/lib/analytics';
 
 export type PricingTrack = 'launch_pilot' | 'mandate_retainer' | 'enterprise_ipc' | 'cp_network';
 export type InquiryRole = 'developer' | 'mandate_house' | 'ipc_industrial' | 'channel_partner';
@@ -175,6 +176,14 @@ export function PricingClient({
       setReceipt({
         referenceCode: data.referenceCode,
         message: data.message,
+      });
+      captureEvent('pricing_inquiry_submitted', {
+        track,
+        role,
+        city,
+        corridor_slug: initialCorridorSlug || null,
+        source_path: initialSourcePath,
+        reference_code: data.referenceCode,
       });
     } catch {
       setErrorMsg('Network issue while sending your inquiry. Please try again.');
