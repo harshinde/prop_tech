@@ -145,17 +145,12 @@ export async function POST(req: NextRequest) {
 
     await batch.commit();
 
-    const gatePassPayload = JSON.stringify({
-      pass: gatePassCode,
-      project: project.slug,
-      lockHash,
-      cp: attributedCp ? String(attributedCp.agencyName) : 'Direct Developer Desk',
-      buyer: input.buyerName,
-    });
-    const gatePassQrDataUrl = await QRCode.toDataURL(gatePassPayload, {
+    const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://layoutpitch.com').replace(/\/$/, '');
+    const gatePassVerifyUrl = `${baseUrl}/verify/${encodeURIComponent(gatePassCode)}`;
+    const gatePassQrDataUrl = await QRCode.toDataURL(gatePassVerifyUrl, {
       margin: 1,
       width: 180,
-      color: { dark: '#0f172a', light: '#ffffff' },
+      color: { dark: '#151412', light: '#ffffff' },
     });
 
     return NextResponse.json(

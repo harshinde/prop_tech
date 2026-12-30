@@ -15,6 +15,7 @@ import {
   ExternalLink,
   Inbox,
   MessageCircle,
+  Upload,
 } from 'lucide-react';
 import {
   ASSET_TYPE_META,
@@ -170,8 +171,86 @@ export function StudioClient({
   const [draftPoints, setDraftPoints] = useState<PolygonPoint[]>([]);
   const [savingPoly, setSavingPoly] = useState(false);
   const [polySavedMsg, setPolySavedMsg] = useState<string | null>(null);
+  const [masterplanOverrides, setMasterplanOverrides] = useState<Record<string, string>>({});
+  const [uploadingPlan, setUploadingPlan] = useState(false);
+  const [planUploadMsg, setPlanUploadMsg] = useState<string | null>(null);
 
   const selectedUnit = mappedUnits.find((u) => u.id === selectedUnitId) ?? mappedUnits[0];
+  const activeMasterplanUrl =
+    masterplanOverrides[activeBundle.project.id] ?? activeBundle.project.masterplanImageUrl;
+
+  async function compressMasterplanImage(file: File): Promise<string> {
+    const objectUrl = URL.createObjectURL(file);
+    try {
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error('Could not decode image file.'));
+        el.src = objectUrl;
+      });
+      const maxDim = 1600;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas unavailable in this browser.');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      let dataUrl = canvas.toDataURL('image/webp', 0.82);
+      if (!dataUrl.startsWith('data:image/webp') || dataUrl.length > 740_000) {
+        dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+      }
+      if (dataUrl.length > 740_000) {
+        dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+      }
+      return dataUrl;
+    } finally {
+      URL.revokeObjectURL(objectUrl);
+    }
+  }
+
+  async function handleMasterplanUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!/^image\/(png|jpeg|jpg|webp)$/i.test(file.type)) {
+      setPlanUploadMsg('Please select a PNG, JPG, or WebP masterplan image.');
+      return;
+    }
+    setUploadingPlan(true);
+    setPlanUploadMsg(null);
+    try {
+      const authHeaders = await ensureAuthHeaders();
+      if (!authHeaders) {
+        setPlanUploadMsg('Sign in with Google to upload a project masterplan.');
+        return;
+      }
+      const compressedDataUrl = await compressMasterplanImage(file);
+      const res = await fetch(`/api/projects/${activeBundle.project.slug}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', ...authHeaders },
+        body: JSON.stringify({
+          masterplanImageUrl: compressedDataUrl,
+          masterplanMode: 'aerial_overlay',
+        }),
+      });
+      if (res.ok) {
+        setMasterplanOverrides((prev) => ({
+          ...prev,
+          [activeBundle.project.id]: compressedDataUrl,
+        }));
+        setPlanUploadMsg('Masterplan synced live to pitch & polygon canvas.');
+      } else {
+        const err = await res.json().catch(() => ({}));
+        setPlanUploadMsg(err.error || 'Owner or admin sign-in required to update masterplan.');
+      }
+    } catch {
+      setPlanUploadMsg('Could not process that image. Please try a smaller PNG or JPG.');
+    } finally {
+      setUploadingPlan(false);
+    }
+  }
 
   const loadPreset = (type: AssetType) => {
     setAssetTypeHint(type);
@@ -312,7 +391,7 @@ export function StudioClient({
                   tab === 'ingest' ? 'bg-[#151412] text-white' : 'text-[var(--ink-secondary)]'
                 }`}
               >
-                <FileText className="h-3.5 w-3.5" /> 1. AI Brochure Ingestion
+                <FileText className="h-3.5 w-3.5" /> 1. Brochure &amp; Sheet Intake
               </button>
               <button
                 type="button"
@@ -549,7 +628,10 @@ export function StudioClient({
                   <select
                     id="studio-project"
                     value={selectedProjIdx}
-                    onChange={(e) => handleProjectSwitch(Number(e.target.value))}
+                    onChange={(e) => {
+                      handleProjectSwitch(Number(e.target.value));
+                      setPlanUploadMsg(null);
+                    }}
                     className="tp-input text-xs"
                   >
                     {projectsBundle.map((b, i) => (
@@ -558,6 +640,37 @@ export function StudioClient({
                       </option>
                     ))}
                   </select>
+                </div>
+
+                {/* Upload Real Sanctioned Masterplan / CAD Image */}
+                <div className="rounded-xl border border-dashed border-[var(--border-hairline)] bg-[#FAF9F6] p-3.5 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[var(--ink-primary)]">
+                      Masterplan / CAD Canvas Image
+                    </span>
+                    <label
+                      htmlFor="studio-masterplan-upload"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1 text-[11px] font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition"
+                    >
+                      <Upload className="h-3 w-3" />
+                      {uploadingPlan ? 'Uploading...' : 'Upload Plan'}
+                    </label>
+                    <input
+                      id="studio-masterplan-upload"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      disabled={uploadingPlan}
+                      onChange={handleMasterplanUpload}
+                      className="sr-only"
+                    />
+                  </div>
+                  <p className="text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                    Upload a sanctioned CAD layout or drone shot (PNG/JPG/WebP) to replace the base
+                    canvas and trace real plot boundaries.
+                  </p>
+                  {planUploadMsg && (
+                    <p className="text-[11px] font-medium text-emerald-800">{planUploadMsg}</p>
+                  )}
                 </div>
 
                 <div>
@@ -587,7 +700,7 @@ export function StudioClient({
                     New Vertices Placed: <span className="font-mono">{draftPoints.length}</span>
                   </p>
                   <p className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
-                    Click directly on the aerial image to trace {selectedUnit?.code}’s boundary.
+                    Click directly on the canvas to trace {selectedUnit?.code}’s boundary.
                   </p>
                 </div>
 
@@ -628,7 +741,7 @@ export function StudioClient({
             <div className="lg:col-span-8">
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[#141413] shadow-sm">
                 <img
-                  src={activeBundle.project.masterplanImageUrl}
+                  src={activeMasterplanUrl}
                   alt={`${activeBundle.project.name} studio polygon canvas`}
                   className="h-full w-full object-cover select-none"
                   draggable={false}

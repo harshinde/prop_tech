@@ -7,7 +7,7 @@ import { StudioClient } from '@/components/StudioClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'AI Pitch Studio & Polygon Mapper — LayoutPitch',
+  title: 'Pitch Studio & Masterplan Mapper — LayoutPitch',
   description:
     'Convert sanctioned CAD layouts, static PDF brochures, and CSV inventory sheets into live interactive masterplans in minutes.',
 };

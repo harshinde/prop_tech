@@ -266,7 +266,7 @@ export default async function HomePage() {
                 href="/studio"
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white hover:bg-white/15 transition lg:w-auto"
               >
-                Open AI Pitch Studio <ArrowUpRight className="h-3.5 w-3.5" />
+                Open Pitch Studio <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
               {workspaceProjects.length > 0 && (
                 <Link

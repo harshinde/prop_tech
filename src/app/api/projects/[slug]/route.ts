@@ -9,6 +9,18 @@ const patchProjectSchema = z.object({
   reraNumber: z.string().min(4).max(80).optional(),
   possessionTimeline: z.string().min(2).max(80).optional(),
   tagline: z.string().min(4).max(260).optional(),
+  masterplanMode: z.enum(['architectural_cad', 'aerial_overlay']).optional(),
+  masterplanImageUrl: z
+    .string()
+    .max(780_000, 'Masterplan image exceeds 750 KB limit after compression')
+    .refine(
+      (val) =>
+        val.startsWith('/images/') ||
+        val.startsWith('https://') ||
+        /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/.test(val),
+      'Masterplan image must be a PNG, JPEG, or WebP image',
+    )
+    .optional(),
 });
 
 export async function GET(

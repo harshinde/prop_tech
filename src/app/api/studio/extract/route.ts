@@ -142,7 +142,7 @@ export async function POST(req: NextRequest) {
     .slice(0, 32);
 
   return NextResponse.json({
-    engine: process.env.GEMINI_API_KEY ? 'gemini-2.5-assisted' : 'structured-brochure-parser',
+    engine: 'Layout & Inventory Parser',
     draft: {
       name,
       slug,
