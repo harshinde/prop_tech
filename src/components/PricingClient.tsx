@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { LayoutPitchLogo } from './LayoutPitchLogo';
 import { AuthButton } from './AuthButton';
+import { Breadcrumbs } from './Breadcrumbs';
 
 export type PricingTrack = 'launch_pilot' | 'mandate_retainer' | 'enterprise_ipc' | 'cp_network';
 export type InquiryRole = 'developer' | 'mandate_house' | 'ipc_industrial' | 'channel_partner';
@@ -217,9 +218,15 @@ export function PricingClient({
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-24 px-4 pt-12 sm:px-6 sm:pt-16">
+      <main className="mx-auto max-w-7xl space-y-20 px-4 pt-10 sm:px-6 sm:pt-14">
         {/* Hero Section */}
         <section className="max-w-3xl space-y-4">
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Pricing & Pilot Onboarding' },
+            ]}
+          />
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 tp-eyebrow text-emerald-900">
             <Sparkles className="h-3.5 w-3.5" /> Flexible Pilot &amp; Rollout Models
           </span>

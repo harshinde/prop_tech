@@ -21,9 +21,9 @@ const VALID_VERTICALS: AssetType[] = ['plotted_estate', 'commercial_sco', 'indus
 export default async function StudioPage({
   searchParams,
 }: {
-  searchParams: Promise<{ vertical?: string; corridor?: string }>;
+  searchParams: Promise<{ vertical?: string; corridor?: string; pickRole?: string }>;
 }) {
-  const [{ vertical, corridor }, summaries, channelPartners] = await Promise.all([
+  const [{ vertical, corridor, pickRole }, summaries, channelPartners] = await Promise.all([
     searchParams,
     getAllProjectsWithSummary(),
     getAllChannelPartners(),
@@ -57,6 +57,7 @@ export default async function StudioPage({
       channelPartners={channelPartners}
       initialVertical={initialVertical}
       corridorContext={corridorContext}
+      initialPickRole={pickRole === '1'}
     />
   );
 }

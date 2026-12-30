@@ -40,6 +40,7 @@ import {
 import { AuthButton } from './AuthButton';
 import { useAuth } from './AuthProvider';
 import { LayoutPitchMark } from './LayoutPitchLogo';
+import { Breadcrumbs, type BreadcrumbItem } from './Breadcrumbs';
 
 export type StudioPersona = 'developer' | 'mandate_house' | 'channel_partner';
 
@@ -260,11 +261,13 @@ export function StudioClient({
   channelPartners,
   initialVertical,
   corridorContext,
+  initialPickRole = false,
 }: {
   projectsBundle: StudioProjectItem[];
   channelPartners: ChannelPartnerDTO[];
   initialVertical?: AssetType;
   corridorContext?: StudioCorridorContext | null;
+  initialPickRole?: boolean;
 }) {
   const router = useRouter();
   const { user, ensureAuthHeaders, getOptionalAuthHeaders } = useAuth();
@@ -274,7 +277,7 @@ export function StudioClient({
   const [persona, setPersona] = useState<StudioPersona | null>(
     corridorContext || initialVertical ? 'developer' : null,
   );
-  const [showPersonaPicker, setShowPersonaPicker] = useState(false);
+  const [showPersonaPicker, setShowPersonaPicker] = useState(initialPickRole);
 
   // Active sub-view inside Developer / Mandate workspace
   const [view, setView] = useState<'workspace' | 'create' | 'mapper' | 'inquiries'>(
@@ -816,7 +819,55 @@ export function StudioClient({
         </div>
       )}
 
-      <main className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
+      <main className="mx-auto max-w-7xl space-y-6 px-4 pt-8 sm:px-6">
+        <Breadcrumbs
+          items={(() => {
+            const crumbs: BreadcrumbItem[] = [{ label: 'Home', href: '/' }];
+            if (view === 'inquiries' && isAdmin) {
+              crumbs.push({
+                label: 'Studio',
+                onClick: () => {
+                  setView('workspace');
+                  setShowPersonaPicker(true);
+                },
+              });
+              crumbs.push({ label: 'B2B Inquiries' });
+              return crumbs;
+            }
+            if (!persona || showPersonaPicker) {
+              crumbs.push({ label: 'Studio' });
+              crumbs.push({ label: 'Choose Role' });
+              return crumbs;
+            }
+            crumbs.push({
+              label: 'Studio',
+              onClick: () => {
+                setView('workspace');
+                setShowPersonaPicker(true);
+              },
+            });
+            const roleLabel = personaMeta?.title || 'Workspace';
+            if (view === 'workspace') {
+              crumbs.push({ label: roleLabel });
+            } else if (view === 'create') {
+              crumbs.push({
+                label: roleLabel,
+                onClick: () => {
+                  setView('workspace');
+                  setPublishedSlug(null);
+                },
+              });
+              crumbs.push({ label: 'Launch New Project' });
+            } else if (view === 'mapper' && activeMapperBundle) {
+              crumbs.push({
+                label: roleLabel,
+                onClick: () => setView('workspace'),
+              });
+              crumbs.push({ label: `${activeMapperBundle.project.name} — Masterplan` });
+            }
+            return crumbs;
+          })()}
+        />
         {/* ONBOARDING PERSONA PICKER (First visit or when switching role) */}
         {(!persona || showPersonaPicker) && view !== 'inquiries' ? (
           <section className="mx-auto max-w-5xl space-y-8 py-4">

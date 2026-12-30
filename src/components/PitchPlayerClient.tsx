@@ -30,6 +30,7 @@ import { IndustrialUtilitySpecLayer } from './IndustrialUtilitySpecLayer';
 import { UnitDetailDialog } from './UnitDetailDialog';
 import { AuthButton } from './AuthButton';
 import { useAuth } from './AuthProvider';
+import { Breadcrumbs } from './Breadcrumbs';
 
 interface PitchPlayerClientProps {
   initialProject: ProjectDTO;
@@ -319,16 +320,45 @@ export function PitchPlayerClient({
         </div>
       </header>
 
-      {/* Demo Showcase Transparency Banner (never shown on real client projects) */}
+      {/* Demo Showcase Transparency Bar — doubles as Co-Branded Preview Exit Bar on demo CP links */}
       {project.isDemo && (
         <div className="border-b border-amber-200 bg-amber-50/90">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs text-amber-950 sm:px-6">
             <span>
-              <strong>Sample Showcase ({project.lifecycleStage.replace('_', ' ')}):</strong>{' '}
-              Renderings and sample RERA details are for illustrative purposes only. Client
-              campaigns run on promoter-verified drone surveys &amp; sanctioned architect layouts.
+              {activeCp ? (
+                <>
+                  <strong>Co-Branded Buyer Preview:</strong> What a buyer sees when{' '}
+                  <strong>{activeCp.name}</strong> ({activeCp.agencyName}) shares this link.
+                </>
+              ) : (
+                <>
+                  <strong>Sample Showcase ({project.lifecycleStage.replace('_', ' ')}):</strong>{' '}
+                  Renderings and sample RERA details are for illustrative purposes only.
+                </>
+              )}
             </span>
-            {!activeCp && (
+            {activeCp ? (
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <Link
+                  href="/studio"
+                  className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-950 hover:bg-amber-100 transition"
+                >
+                  ← Back to Studio
+                </Link>
+                <Link
+                  href="/studio?pickRole=1"
+                  className="inline-flex items-center rounded-full border border-amber-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-950 hover:bg-amber-100 transition"
+                >
+                  Switch Role
+                </Link>
+                <Link
+                  href="/"
+                  className="inline-flex items-center rounded-full bg-amber-950 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-amber-900 transition"
+                >
+                  Home
+                </Link>
+              </div>
+            ) : (
               <Link
                 href="/studio"
                 className="shrink-0 font-semibold text-amber-950 underline underline-offset-4"
@@ -343,6 +373,18 @@ export function PitchPlayerClient({
       <main className="mx-auto max-w-7xl space-y-24 px-4 pt-8 sm:px-6 sm:pt-12">
         {/* SECTION 1: Editorial Hero + Vision Reveal */}
         <section className="space-y-8">
+          {!activeCp && (
+            <Breadcrumbs
+              items={[
+                { label: 'Home', href: '/' },
+                {
+                  label: project.isDemo ? 'Showcases' : 'Studio',
+                  href: project.isDemo ? '/#examples' : '/studio',
+                },
+                { label: project.name },
+              ]}
+            />
+          )}
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7 xl:col-span-8">
               <p className="tp-eyebrow text-[var(--ink-muted)]">

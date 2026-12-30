@@ -32,6 +32,7 @@ import { InteractiveMasterplan } from './InteractiveMasterplan';
 import { AuthButton } from './AuthButton';
 import { useAuth } from './AuthProvider';
 import { LayoutPitchMark } from './LayoutPitchLogo';
+import { Breadcrumbs } from './Breadcrumbs';
 
 interface DashboardClientProps {
   initialProject: ProjectDTO;
@@ -222,6 +223,14 @@ export function DashboardClient({
       </header>
 
       <main className="mx-auto max-w-7xl space-y-10 px-4 pt-8 sm:px-6">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Studio', href: '/studio' },
+            { label: project.name, href: `/pitch/${project.slug}` },
+            { label: 'Demand Dashboard' },
+          ]}
+        />
         {authError && (
           <div
             role="alert"
