@@ -5,7 +5,15 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, type User } from 'firebas
 import { getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
-const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+const resolvedFirebaseConfig = {
+  ...firebaseConfig,
+  authDomain:
+    typeof window !== 'undefined' && window.location.hostname === 'layoutpitch.com'
+      ? 'layoutpitch.com'
+      : firebaseConfig.authDomain,
+};
+
+const app = getApps().length > 0 ? getApp() : initializeApp(resolvedFirebaseConfig);
 
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);

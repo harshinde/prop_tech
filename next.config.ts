@@ -18,6 +18,18 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/__/auth/:path*",
+        destination: "https://layoutpitch-prod.firebaseapp.com/__/auth/:path*",
+      },
+      {
+        source: "/__/firebase/init.json",
+        destination: "https://layoutpitch-prod.firebaseapp.com/__/firebase/init.json",
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

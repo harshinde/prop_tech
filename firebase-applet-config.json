@@ -1,11 +1,11 @@
 {
-  "apiKey": "AIzaSyCRo5UPY3P9LhL8BkVDQWHo_xnSp3p6yXw",
-  "appId": "1:739860338138:web:51616741fec67b19871ce3",
-  "authDomain": "micro-env-q4flp.firebaseapp.com",
-  "messagingSenderId": "739860338138",
-  "projectId": "micro-env-q4flp",
-  "projectNumber": "739860338138",
-  "storageBucket": "micro-env-q4flp.firebasestorage.app",
+  "apiKey": "AIzaSyAfYX3RepEMmQfSQIf_4tCz0SJyyTE5gNQ",
+  "appId": "1:845794824952:web:fc11751c18000a077d610d",
+  "authDomain": "layoutpitch-prod.firebaseapp.com",
+  "messagingSenderId": "845794824952",
+  "projectId": "layoutpitch-prod",
+  "projectNumber": "845794824952",
+  "storageBucket": "layoutpitch-prod.firebasestorage.app",
   "version": "2",
-  "firestoreDatabaseId": "terrapitch-db"
+  "firestoreDatabaseId": "layoutpitch-db"
 }
