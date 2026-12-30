@@ -132,7 +132,7 @@ export function IndustrialUtilitySpecLayer({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+            <p className="tp-eyebrow text-[var(--ink-muted)]">
               03 • Plug-and-Play Industrial Corridor &amp; Utility Specs
             </p>
             <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-900">
@@ -166,12 +166,12 @@ export function IndustrialUtilitySpecLayer({
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-4">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+            <span className="text-xs font-medium text-[var(--ink-muted)]">
               HT Power Capacity
             </span>
             <Zap className="h-4 w-4 text-amber-700" />
           </div>
-          <p className="mt-1.5 font-serif text-2xl text-[var(--ink-primary)]">
+          <p className="mt-1.5 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
             {specs.sanctionedPowerMva}
           </p>
           <p className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
@@ -181,12 +181,12 @@ export function IndustrialUtilitySpecLayer({
 
         <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-4">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+            <span className="text-xs font-medium text-[var(--ink-muted)]">
               Water &amp; ZLD Trunk
             </span>
             <Droplets className="h-4 w-4 text-blue-700" />
           </div>
-          <p className="mt-1.5 font-serif text-2xl text-[var(--ink-primary)]">
+          <p className="mt-1.5 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
             {specs.waterCapacityKld}
           </p>
           <p className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
@@ -196,12 +196,12 @@ export function IndustrialUtilitySpecLayer({
 
         <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-4">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+            <span className="text-xs font-medium text-[var(--ink-muted)]">
               Fleet Apron &amp; Docks
             </span>
             <Truck className="h-4 w-4 text-[#15803D]" />
           </div>
-          <p className="mt-1.5 font-serif text-2xl text-[var(--ink-primary)]">
+          <p className="mt-1.5 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
             {specs.apronWidthM}
           </p>
           <p className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
@@ -211,12 +211,12 @@ export function IndustrialUtilitySpecLayer({
 
         <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-4">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+            <span className="text-xs font-medium text-[var(--ink-muted)]">
               Fire &amp; ESG Standard
             </span>
             <Flame className="h-4 w-4 text-red-700" />
           </div>
-          <p className="mt-1.5 font-serif text-2xl text-[var(--ink-primary)]">
+          <p className="mt-1.5 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
             {specs.fireSystemSpec}
           </p>
           <p className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">{specs.esgCertification}</p>
@@ -256,7 +256,7 @@ export function IndustrialUtilitySpecLayer({
             })}
           </div>
 
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+          <span className="text-xs font-medium text-[var(--ink-muted)]">
             {project.isDemo
               ? 'Illustrative Park Engineering Sheet'
               : specs.plugAndPlayGrade}
@@ -270,20 +270,20 @@ export function IndustrialUtilitySpecLayer({
               {specs.utilities.map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-5"
+                  className="rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-6"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                    <span className="text-xs font-medium text-[var(--ink-muted)]">
                       {item.label}
                     </span>
                     <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">
                       Plug-and-Play
                     </span>
                   </div>
-                  <p className="mt-1.5 font-serif text-2xl text-[var(--ink-primary)]">
+                  <p className="mt-1.5 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
                     {item.value}
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-1.5 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                     {item.detail}
                   </p>
                 </div>
@@ -296,15 +296,15 @@ export function IndustrialUtilitySpecLayer({
               {specs.civilSpecs.map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-5"
+                  className="rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-6"
                 >
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  <span className="text-xs font-medium text-[var(--ink-muted)]">
                     {item.label}
                   </span>
-                  <p className="mt-1.5 font-serif text-2xl text-[var(--ink-primary)]">
+                  <p className="mt-1.5 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
                     {item.value}
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-1.5 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                     {item.detail}
                   </p>
                 </div>
@@ -317,11 +317,11 @@ export function IndustrialUtilitySpecLayer({
               {specs.compliances.map((item) => (
                 <div
                   key={item.title}
-                  className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-5"
+                  className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-6"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                      <span className="text-xs font-medium text-[var(--ink-muted)]">
                         {item.authority}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">
@@ -333,10 +333,10 @@ export function IndustrialUtilitySpecLayer({
                             : 'Available on Fit-Out'}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-serif text-xl text-[var(--ink-primary)]">
+                    <h3 className="mt-2 font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    <p className="mt-1.5 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                       {item.detail}
                     </p>
                   </div>
@@ -350,7 +350,7 @@ export function IndustrialUtilitySpecLayer({
               {/* Left Interactive Controls */}
               <div className="space-y-5 lg:col-span-7">
                 <div>
-                  <label className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  <label className="flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)]">
                     <Sliders className="h-3.5 w-3.5" /> 1. Select Occupier Operations Profile
                   </label>
                   <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
@@ -430,7 +430,7 @@ export function IndustrialUtilitySpecLayer({
 
                 {/* Matching Live Bays inside this Park */}
                 <div className="space-y-2.5">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  <p className="text-xs font-medium text-[var(--ink-muted)]">
                     Closest Matching Bays in {project.name} (Click to Inspect &amp; Lock Cost Sheet)
                   </p>
                   <div className="grid gap-2.5 sm:grid-cols-3">
@@ -471,12 +471,12 @@ export function IndustrialUtilitySpecLayer({
               {/* Right Dark Executive Summary Card */}
               <div className="flex flex-col justify-between rounded-2xl bg-[#151412] p-6 text-[#F6F4EF] lg:col-span-5">
                 <div className="space-y-4">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300">
                     Indicative Monthly Occupancy Estimate
                   </span>
 
                   <div>
-                    <p className="font-serif text-4xl text-white">
+                    <p className="font-sans font-semibold tracking-[-0.01em] text-4xl text-white">
                       ₹{estimator.totalMonthlyLakhs} L
                       <span className="ml-1.5 font-sans text-sm font-normal text-[#D6D3CD]">
                         / month
@@ -490,7 +490,7 @@ export function IndustrialUtilitySpecLayer({
 
                   <div className="grid grid-cols-2 gap-3 border-y border-white/10 py-4 text-xs">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#A8A29E]">
+                      <p className="text-xs font-medium text-[#A8A29E]">
                         Dock Allocation
                       </p>
                       <p className="mt-1 font-semibold text-white">
@@ -498,7 +498,7 @@ export function IndustrialUtilitySpecLayer({
                       </p>
                     </div>
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#A8A29E]">
+                      <p className="text-xs font-medium text-[#A8A29E]">
                         Power Provision
                       </p>
                       <p className="mt-1 font-semibold text-emerald-300">
@@ -506,7 +506,7 @@ export function IndustrialUtilitySpecLayer({
                       </p>
                     </div>
                     <div className="col-span-2">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#A8A29E]">
+                      <p className="text-xs font-medium text-[#A8A29E]">
                         Estimated Go-Live Readiness
                       </p>
                       <p className="mt-1 font-medium text-white">

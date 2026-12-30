@@ -137,7 +137,7 @@ export function VisionRevealSlider({
           </button>
         </div>
         <label className="flex items-center gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+          <span className="text-xs font-medium text-[var(--ink-muted)]">
             Swipe Reveal
           </span>
           <input

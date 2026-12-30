@@ -220,10 +220,10 @@ export function GoogleMapsCorridor({
 
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#D6D3CD]">
+                <p className="tp-eyebrow text-[#D6D3CD]">
                   Site Corridor Overview
                 </p>
-                <h3 className="mt-1 font-serif text-2xl text-white">
+                <h3 className="mt-1 font-sans font-semibold tracking-[-0.01em] text-xl text-white">
                   {project.microMarket}, {project.city}
                 </h3>
               </div>
@@ -271,18 +271,18 @@ export function GoogleMapsCorridor({
       </div>
 
       {/* Corridor Connectivity Sidebar */}
-      <div className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-white p-5 lg:col-span-4">
+      <div className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-white p-6 lg:col-span-4">
         <div>
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+            <span className="tp-eyebrow text-[var(--ink-muted)]">
               Infrastructure Corridor
             </span>
             <Compass className="h-4 w-4 text-[var(--ink-muted)]" />
           </div>
-          <h3 className="mt-1.5 font-serif text-2xl text-[var(--ink-primary)]">
+          <h3 className="mt-1.5 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
             Key Connectivity &amp; Growth Drivers
           </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          <p className="mt-1.5 text-sm leading-[1.7] text-[var(--ink-secondary)]">
             Click any landmark to focus its corridor distance from{' '}
             <span className="font-medium text-[var(--ink-primary)]">{project.name}</span>.
           </p>

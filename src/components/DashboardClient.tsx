@@ -233,7 +233,7 @@ export function DashboardClient({
 
         {/* KPI Overview Strip */}
         <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5">
+          <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6">
             <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
               <span>Unit-Level Views</span>
               <Eye className="h-4 w-4" />
@@ -244,7 +244,7 @@ export function DashboardClient({
             <p className="mt-1 text-xs text-emerald-700 font-medium">Real-time masterplan telemetry</p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5">
+          <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6">
             <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
               <span>Unit Inquiries</span>
               <Flame className="h-4 w-4 text-amber-600" />
@@ -257,7 +257,7 @@ export function DashboardClient({
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5">
+          <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6">
             <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
               <span>Trackable Digital EOIs</span>
               <FileCheck2 className="h-4 w-4 text-emerald-700" />
@@ -268,7 +268,7 @@ export function DashboardClient({
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5">
+          <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6">
             <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
               <span>Protected CP Lead Locks</span>
               <ShieldCheck className="h-4 w-4 text-emerald-700" />
@@ -287,7 +287,7 @@ export function DashboardClient({
           <div className="lg:col-span-8 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--ink-muted)]">
+                <p className="tp-eyebrow text-[var(--ink-muted)]">
                   Visual Demand Intelligence
                 </p>
                 <h2 className="font-serif text-3xl text-[var(--ink-primary)]">
@@ -309,16 +309,16 @@ export function DashboardClient({
           </div>
 
           <div className="space-y-5 lg:col-span-4">
-            <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5 space-y-4">
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 space-y-4">
               <div className="flex items-center gap-2">
                 <TrendingUp className="h-4 w-4 text-[#9a4d1f]" />
-                <h3 className="font-serif text-xl text-[var(--ink-primary)]">
+                <h3 className="font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
                   Pricing &amp; Release Signals
                 </h3>
               </div>
 
               <div className="space-y-2.5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-800">
+                <p className="text-xs font-medium text-emerald-800">
                   Peak Demand — Candidate for PLC Uplift
                 </p>
                 {hottestUnits.map((u) => (
@@ -343,7 +343,7 @@ export function DashboardClient({
 
               {coldestAvailable.length > 0 && (
                 <div className="space-y-2.5 border-t border-[var(--border-hairline)] pt-3.5">
-                  <p className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-amber-800">
+                  <p className="inline-flex items-center gap-1 text-xs font-medium text-amber-800">
                     <AlertTriangle className="h-3.5 w-3.5" /> Needs Attention — Low Traction
                   </p>
                   {coldestAvailable.map((u) => (
@@ -368,10 +368,10 @@ export function DashboardClient({
               )}
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5 space-y-3">
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 space-y-3">
               <div className="flex items-center gap-2">
                 <Sliders className="h-4 w-4 text-[var(--ink-primary)]" />
-                <h3 className="font-serif text-xl text-[var(--ink-primary)]">
+                <h3 className="font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
                   Transparency &amp; Pricing Mode
                 </h3>
               </div>
@@ -415,10 +415,10 @@ export function DashboardClient({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5 space-y-3">
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 space-y-3">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-[var(--ink-primary)]" />
-                <h3 className="font-serif text-xl text-[var(--ink-primary)]">
+                <h3 className="font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
                   Channel Attribution
                 </h3>
               </div>
@@ -455,7 +455,7 @@ export function DashboardClient({
         <section className="space-y-3">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--ink-muted)]">
+              <p className="tp-eyebrow text-[var(--ink-muted)]">
                 Single Source of Truth
               </p>
               <h2 className="font-serif text-3xl text-[var(--ink-primary)]">
@@ -540,7 +540,7 @@ export function DashboardClient({
         {/* Protected CP Lead-Lock & Trackable EOI Ledger */}
         <section className="space-y-3">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--ink-muted)]">
+            <p className="tp-eyebrow text-[var(--ink-muted)]">
               Zero-Dispute Attribution Ledger
             </p>
             <h2 className="font-serif text-3xl text-[var(--ink-primary)]">
@@ -622,10 +622,10 @@ export function DashboardClient({
           ) : (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border-hairline)] bg-white p-8 text-center">
               <Lock className="h-6 w-6 text-[var(--ink-muted)]" />
-              <h3 className="mt-3 font-serif text-2xl text-[var(--ink-primary)]">
+              <h3 className="mt-3 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
                 {leadCount} Protected Buyer Lead Locks on File
               </h3>
-              <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-1.5 max-w-md text-sm leading-[1.7] text-[var(--ink-secondary)]">
                 Buyer contact details, SHA-256 attribution hashes, and EOI pipeline controls are
                 protected. Sign in with an authorized developer or admin Google account to inspect
                 and manage leads.

@@ -217,16 +217,16 @@ export function PricingClient({
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-16 px-4 pt-12 sm:px-6 sm:pt-16">
+      <main className="mx-auto max-w-7xl space-y-24 px-4 pt-12 sm:px-6 sm:pt-16">
         {/* Hero Section */}
         <section className="max-w-3xl space-y-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-900">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 tp-eyebrow text-emerald-900">
             <Sparkles className="h-3.5 w-3.5" /> Flexible Pilot &amp; Rollout Models
           </span>
-          <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-[var(--ink-primary)] sm:text-5xl">
+          <h1 className="font-serif text-4xl leading-[1.12] tracking-tight text-[var(--ink-primary)] sm:text-5xl">
             Structured Around Your Launch Velocity
           </h1>
-          <p className="text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
+          <p className="text-base leading-[1.7] text-[var(--ink-secondary)] sm:text-lg">
             Every LayoutPitch engagement is scoped to your asset class, phase size, and partner
             distribution goals. Share your project layout to receive a tailored interactive preview
             and pilot scope directly from our onboarding team.
@@ -248,7 +248,7 @@ export function PricingClient({
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                      className={`rounded-full px-3 py-1 tp-eyebrow ${
                         card.highlighted
                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
                           : 'bg-[#FAF9F6] text-[var(--ink-secondary)] border border-[var(--border-hairline)]'
@@ -274,7 +274,7 @@ export function PricingClient({
                       {card.audience}
                     </p>
                     <p
-                      className={`mt-3 text-sm leading-relaxed ${
+                      className={`mt-3 text-sm leading-[1.7] ${
                         card.highlighted ? 'text-[#D6D3CD]' : 'text-[var(--ink-secondary)]'
                       }`}
                     >
@@ -334,7 +334,7 @@ export function PricingClient({
                 <Users className="h-5 w-5" />
               </span>
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-900">
+                <p className="tp-eyebrow text-emerald-900">
                   Channel Partners &amp; Broker Networks • Free on Active Launches
                 </p>
                 <p className="mt-1 text-sm text-emerald-950">
@@ -363,13 +363,13 @@ export function PricingClient({
           {/* Left Onboarding Expectations Column */}
           <div className="space-y-6 lg:col-span-5">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#15803D]">
+              <p className="tp-eyebrow text-[#15803D]">
                 Request a Tailored Walkthrough
               </p>
               <h2 className="mt-1.5 font-serif text-3xl text-[var(--ink-primary)] sm:text-4xl">
                 See LayoutPitch on Your Own Project
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-2.5 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                 Share a few details about your upcoming launch or mandate portfolio. Our team
                 prepares an interactive layout preview and walks you through a pilot structure built
                 for your sales desk.
@@ -378,7 +378,7 @@ export function PricingClient({
 
             {initialCorridorName && (
               <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-950">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-800">
+                <p className="text-xs font-semibold text-emerald-800">
                   Corridor Context Attached
                 </p>
                 <p className="mt-1 font-semibold">{initialCorridorName}</p>
@@ -451,10 +451,10 @@ export function PricingClient({
                   <CheckCircle2 className="h-4 w-4" />
                   Inquiry Confirmed • {receipt.referenceCode}
                 </div>
-                <h3 className="font-serif text-3xl text-[var(--ink-primary)]">
+                <h3 className="font-sans font-semibold tracking-[-0.01em] text-2xl text-[var(--ink-primary)]">
                   Thank you, {name.split(' ')[0]}—your inquiry is logged.
                 </h3>
-                <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <p className="text-sm leading-[1.7] text-[var(--ink-secondary)]">
                   {receipt.message} We have recorded your interest under{' '}
                   <strong className="text-[var(--ink-primary)]">{TRACK_LABELS[track]}</strong> for{' '}
                   <strong className="text-[var(--ink-primary)]">{companyName}</strong> ({city}).
@@ -484,7 +484,7 @@ export function PricingClient({
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Selected Engagement Track Pills */}
                 <div>
-                  <label className="block font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  <label className="block text-xs font-medium text-[var(--ink-muted)]">
                     Engagement Track
                   </label>
                   <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -697,7 +697,7 @@ export function PricingClient({
         {/* Crisp Native FAQ Section */}
         <section className="space-y-5 border-t border-[var(--border-hairline)] pt-12">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+            <p className="tp-eyebrow text-[var(--ink-muted)]">
               Common Onboarding Questions
             </p>
             <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)]">
@@ -727,12 +727,12 @@ export function PricingClient({
               <details
                 key={faq.q}
                 open
-                className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5"
+                className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6"
               >
-                <summary className="cursor-pointer list-none font-serif text-xl text-[var(--ink-primary)]">
+                <summary className="cursor-pointer list-none font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
                   {faq.q}
                 </summary>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">{faq.a}</p>
+                <p className="mt-2 text-sm leading-[1.7] text-[var(--ink-secondary)]">{faq.a}</p>
               </details>
             ))}
           </div>

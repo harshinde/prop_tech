@@ -77,7 +77,7 @@ export default async function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-16 px-4 pt-12 sm:px-6 sm:pt-16">
+      <main className="mx-auto max-w-7xl space-y-24 px-4 pt-12 sm:px-6 sm:pt-16">
         {/* Rotating 3-Persona B2B Platform Hero */}
         <PlatformHeroShowcase />
 
@@ -85,7 +85,7 @@ export default async function HomePage() {
         <section id="examples" className="scroll-mt-20 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              <p className="tp-eyebrow text-[var(--ink-muted)]">
                 Interactive Reference Showcases • Illustrative Samples
               </p>
               <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)] sm:text-4xl">
@@ -171,16 +171,16 @@ export default async function HomePage() {
                           {proj.stats.availableUnits}/{proj.stats.totalUnits} Open
                         </span>
                       </div>
-                      <h3 className="mt-1 font-serif text-2xl text-[var(--ink-primary)]">
+                      <h3 className="mt-1 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
                         {proj.name}
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      <p className="mt-1.5 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                         {proj.tagline}
                       </p>
 
                       <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-3 text-xs">
                         <div>
-                          <p className="text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                          <p className="text-xs font-medium text-[var(--ink-muted)]">
                             {proj.assetType === 'industrial_park' ? 'Sample Lease' : 'Sample Guide'}
                           </p>
                           <p className="mt-0.5 font-mono font-bold text-[var(--ink-primary)]">
@@ -188,7 +188,7 @@ export default async function HomePage() {
                           </p>
                         </div>
                         <div>
-                          <p className="text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                          <p className="text-xs font-medium text-[var(--ink-muted)]">
                             Sample Demand
                           </p>
                           <p className="mt-0.5 inline-flex items-center gap-2 font-mono font-semibold text-[var(--ink-primary)]">
@@ -241,14 +241,14 @@ export default async function HomePage() {
             <div className="lg:col-span-8 space-y-3">
               <div className="flex flex-wrap items-center gap-3">
                 <LayoutPitchLogo theme="dark" size="sm" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-300">
+                <span className="tp-eyebrow text-amber-300">
                   Dedicated Brand Workspace • Full Data Ownership
                 </span>
               </div>
               <h2 className="font-serif text-3xl text-white sm:text-4xl">
                 Bring your own CAD plans, drone photos, and inventory sheet.
               </h2>
-              <p className="max-w-2xl text-sm leading-relaxed text-[#D6D3CD]">
+              <p className="max-w-2xl text-sm leading-[1.7] text-[#D6D3CD]">
                 Every campaign you build in LayoutPitch Studio publishes to its own dedicated live
                 URL for WhatsApp, ads, and Channel Partners—keeping your brand experience and buyer
                 demand intelligence 100% yours.
@@ -286,7 +286,7 @@ export default async function HomePage() {
         <section className="space-y-6 border-t border-[var(--border-hairline)] pt-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#15803D]">
+              <p className="tp-eyebrow text-[#15803D]">
                 Corridor Intelligence • {NATIONAL_IILB_HIGHLIGHTS.mappedParks} Mapped Parks •{' '}
                 {NATIONAL_IILB_HIGHLIGHTS.availableHectares} Open
               </p>
@@ -307,17 +307,17 @@ export default async function HomePage() {
               <Link
                 key={corridor.slug}
                 href={`/corridors/${corridor.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-white p-5 transition hover:border-[#151412]/40"
+                className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-white p-6 transition hover:border-[#151412]/40"
               >
                 <div>
-                  <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-muted)]">
                     <MapPin className="h-3 w-3 text-[#15803D]" />
                     {corridor.state}
                   </span>
-                  <h3 className="mt-1.5 font-serif text-xl text-[var(--ink-primary)] group-hover:text-[#15803D] transition">
+                  <h3 className="mt-1.5 font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)] group-hover:text-[#15803D] transition">
                     {corridor.shortName}
                   </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-1.5 line-clamp-2 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                     {corridor.headline}
                   </p>
                 </div>
@@ -333,30 +333,30 @@ export default async function HomePage() {
         <section className="grid gap-5 border-t border-[var(--border-hairline)] pt-12 md:grid-cols-3">
           <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6">
             <Compass className="h-5 w-5 text-[#9a4d1f]" />
-            <h3 className="mt-3 font-serif text-2xl text-[var(--ink-primary)]">
+            <h3 className="mt-3 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
               Early CAD to Completed Visuals
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-2 text-sm leading-[1.7] text-[var(--ink-secondary)]">
               Launch day one with sanctioned vector CAD layouts, upgrade to drone progress shots
               mid-construction, and mark verified asset provenance on every view.
             </p>
           </div>
           <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6">
             <Users className="h-5 w-5 text-[#0f6a62]" />
-            <h3 className="mt-3 font-serif text-2xl text-[var(--ink-primary)]">
+            <h3 className="mt-3 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
               CP-Safe First-Touch Attribution
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-2 text-sm leading-[1.7] text-[var(--ink-secondary)]">
               Every partner gets a co-branded link displaying their agency bar, backed by a 45-day
               first-touch lead lock and scannable Site-Visit Gate Pass QR code.
             </p>
           </div>
           <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6">
             <Layers className="h-5 w-5 text-[#1d4ed8]" />
-            <h3 className="mt-3 font-serif text-2xl text-[var(--ink-primary)]">
+            <h3 className="mt-3 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
               Live Demand &amp; Pricing Signals
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-2 text-sm leading-[1.7] text-[var(--ink-secondary)]">
               Track plot and unit interest before contracts are signed—spotting peak-demand facing
               or corner inventory so you optimize PLC and release timing.
             </p>

@@ -365,13 +365,13 @@ export function StudioClient({
             <div className="space-y-5 lg:col-span-6">
               <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 space-y-4">
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--ink-muted)]">
+                  <span className="tp-eyebrow text-[var(--ink-muted)]">
                     Demo-First Sales Accelerator
                   </span>
                   <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)]">
                     Ingest Brochure &amp; Inventory
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-1 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                     Load any vertical preset below or paste an Indian builder’s PDF brochure copy
                     and Excel/CSV inventory sheet to scaffold a live interactive pitch.
                   </p>
@@ -406,7 +406,7 @@ export function StudioClient({
                     rows={6}
                     value={brochureText}
                     onChange={(e) => setBrochureText(e.target.value)}
-                    className="tp-input font-mono text-xs leading-relaxed"
+                    className="tp-input font-mono text-sm leading-[1.7]"
                   />
                 </div>
 
@@ -419,7 +419,7 @@ export function StudioClient({
                     rows={5}
                     value={csvText}
                     onChange={(e) => setCsvText(e.target.value)}
-                    className="tp-input font-mono text-xs leading-relaxed"
+                    className="tp-input font-mono text-sm leading-[1.7]"
                   />
                 </div>
 
@@ -450,7 +450,7 @@ export function StudioClient({
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800">
                         <CheckCircle2 className="h-3.5 w-3.5" /> Extracted via {engineLabel}
                       </span>
-                      <h3 className="mt-2 font-serif text-3xl text-[var(--ink-primary)]">
+                      <h3 className="mt-2 font-sans font-semibold tracking-[-0.01em] text-2xl text-[var(--ink-primary)]">
                         {String(draft.name)}
                       </h3>
                       <p className="text-xs text-[var(--ink-secondary)]">
@@ -474,7 +474,7 @@ export function StudioClient({
                   </div>
 
                   <div className="space-y-2">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                    <p className="text-xs font-medium text-[var(--ink-muted)]">
                       Auto-Mapped Inventory ({(draft.units as Array<Record<string, unknown>>).length}{' '}
                       Units Ready)
                     </p>
@@ -512,10 +512,10 @@ export function StudioClient({
               ) : (
                 <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border-hairline)] bg-white/70 p-8 text-center">
                   <Sparkles className="h-8 w-8 text-[var(--ink-muted)]" />
-                  <h3 className="mt-3 font-serif text-2xl text-[var(--ink-primary)]">
+                  <h3 className="mt-3 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
                     Structured Pitch Preview Appears Here
                   </h3>
-                  <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-1.5 max-w-sm text-sm leading-[1.7] text-[var(--ink-secondary)]">
                     Click <strong>Extract &amp; Scaffold Live Pitch</strong> to convert raw
                     brochure copy &amp; CSV rows into a live, RERA-ready Interactive Masterplan
                     ready to share over WhatsApp.
@@ -528,9 +528,9 @@ export function StudioClient({
           /* Visual Interactive Polygon Mapper */
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-4">
-              <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5 space-y-4">
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 space-y-4">
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  <span className="text-xs font-medium text-[var(--ink-muted)]">
                     Interactive Geometry Binding
                   </span>
                   <h2 className="mt-1 font-serif text-2xl text-[var(--ink-primary)]">
@@ -682,7 +682,7 @@ export function StudioClient({
           <div className="space-y-5">
             <div className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-[var(--border-hairline)] bg-white p-6">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#15803D]">
+                <p className="tp-eyebrow text-[#15803D]">
                   Admin Lead Inbox • Pricing &amp; Corridor Funnel
                 </p>
                 <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)]">
@@ -725,7 +725,7 @@ export function StudioClient({
             ) : inquiries.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-[var(--border-hairline)] bg-white p-10 text-center">
                 <Inbox className="mx-auto h-7 w-7 text-[var(--ink-muted)]" />
-                <h3 className="mt-2 font-serif text-2xl text-[var(--ink-primary)]">
+                <h3 className="mt-2 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
                   Ready for Your First Inbound Inquiry
                 </h3>
                 <p className="mt-1 text-xs text-[var(--ink-secondary)]">
@@ -748,7 +748,7 @@ export function StudioClient({
                   return (
                     <article
                       key={inq.id}
-                      className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5 shadow-xs"
+                      className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 shadow-xs"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="space-y-1">
@@ -763,7 +763,7 @@ export function StudioClient({
                               {inq.role.replace('_', ' ')}
                             </span>
                           </div>
-                          <h3 className="font-serif text-2xl text-[var(--ink-primary)]">
+                          <h3 className="font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
                             {inq.name} — {inq.companyName}
                           </h3>
                           <p className="text-xs text-[var(--ink-secondary)]">
@@ -797,7 +797,7 @@ export function StudioClient({
                       </div>
 
                       {inq.notes && (
-                        <p className="mt-3 rounded-xl bg-[#FAF9F6] p-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                        <p className="mt-3 rounded-xl bg-[#FAF9F6] p-3 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                           {inq.notes}
                         </p>
                       )}

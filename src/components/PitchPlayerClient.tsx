@@ -204,7 +204,7 @@ export function PitchPlayerClient({
             </Link>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="truncate font-serif text-lg font-medium text-[var(--ink-primary)]">
+                <span className="truncate font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
                   {project.name}
                 </span>
                 <span className="hidden sm:inline-block rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
@@ -285,25 +285,25 @@ export function PitchPlayerClient({
         </div>
       )}
 
-      <main className="mx-auto max-w-7xl space-y-16 px-4 pt-8 sm:px-6 sm:pt-12">
+      <main className="mx-auto max-w-7xl space-y-24 px-4 pt-8 sm:px-6 sm:pt-12">
         {/* SECTION 1: Editorial Hero + Vision Reveal */}
         <section className="space-y-8">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              <p className="tp-eyebrow text-[var(--ink-muted)]">
                 {meta.label} • {project.city}, {project.state}
               </p>
-              <h1 className="mt-2 font-serif text-4xl leading-[1.08] tracking-tight text-[var(--ink-primary)] sm:text-6xl">
+              <h1 className="mt-2 font-serif text-4xl leading-[1.12] tracking-tight text-[var(--ink-primary)] sm:text-6xl">
                 {project.name}
               </h1>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
+              <p className="mt-3 max-w-2xl text-base leading-[1.7] text-[var(--ink-secondary)] sm:text-lg">
                 {project.tagline}
               </p>
             </div>
 
             <div className="flex flex-col gap-2 rounded-2xl border border-[var(--border-hairline)] bg-white p-4 lg:col-span-4">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-mono uppercase tracking-wider text-[var(--ink-muted)]">
+                <span className="font-medium text-[var(--ink-muted)]">
                   Live Inventory Sync
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
@@ -352,7 +352,7 @@ export function PitchPlayerClient({
                 key={hl.label}
                 className="rounded-xl border border-[var(--border-hairline)] bg-white p-4"
               >
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                <p className="text-xs font-medium text-[var(--ink-muted)]">
                   {hl.label}
                 </p>
                 <p className="mt-1 text-base font-semibold text-[var(--ink-primary)]">{hl.value}</p>
@@ -365,7 +365,7 @@ export function PitchPlayerClient({
         <section id="masterplan" className="scroll-mt-20 space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              <p className="tp-eyebrow text-[var(--ink-muted)]">
                 01 • Live Interactive Masterplan
               </p>
               <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)] sm:text-4xl">
@@ -397,7 +397,7 @@ export function PitchPlayerClient({
         <section id="location" className="scroll-mt-20 space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              <p className="tp-eyebrow text-[var(--ink-muted)]">
                 02 • Location Intelligence &amp; Connectivity
               </p>
               <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)] sm:text-4xl">
@@ -433,13 +433,13 @@ export function PitchPlayerClient({
         {/* SECTION 4: Construction Progress Timeline & Overview */}
         <section className="grid gap-8 lg:grid-cols-12">
           <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+            <p className="tp-eyebrow text-[var(--ink-muted)]">
               {project.industrialSpecs ? '04' : '03'} • Asset Narrative
             </p>
             <h2 className="mt-1.5 font-serif text-3xl text-[var(--ink-primary)]">
               Why {project.name}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-3 text-sm leading-[1.7] text-[var(--ink-secondary)]">
               {project.description}
             </p>
             <div className="mt-6 rounded-xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-4">
@@ -461,7 +461,7 @@ export function PitchPlayerClient({
           </div>
 
           <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+            <p className="tp-eyebrow text-[var(--ink-muted)]">
               {project.industrialSpecs ? '05' : '04'} • Execution &amp; RERA Milestones
             </p>
             <h2 className="mt-1.5 font-serif text-3xl text-[var(--ink-primary)]">
@@ -487,7 +487,7 @@ export function PitchPlayerClient({
                       <p className="text-sm font-semibold text-[var(--ink-primary)]">{item.phase}</p>
                       <span className="font-mono text-xs text-[var(--ink-muted)]">{item.date}</span>
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    <p className="mt-1 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                       {item.detail}
                     </p>
                   </div>
@@ -516,7 +516,7 @@ export function PitchPlayerClient({
               <p className="font-mono text-sm font-semibold text-[var(--ink-primary)]">
                 {project.reraNumber}
               </p>
-              <p className="max-w-2xl text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <p className="max-w-2xl text-sm leading-[1.7] text-[var(--ink-secondary)]">
                 {project.isDemo ? (
                   <>
                     Illustrative sample reference showing how LayoutPitch embeds state RERA portals (
@@ -667,7 +667,7 @@ export function PitchPlayerClient({
           </div>
 
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
-            <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+            <p className="text-sm leading-[1.7] text-[var(--ink-secondary)]">
               Every Channel Partner gets a personalized link displaying <strong>their brand &amp;
               WhatsApp button</strong> while recording a SHA-256 First-Touch Lead Lock (45 days) and
               issuing a Site-Visit Gate Pass QR code.
@@ -675,7 +675,7 @@ export function PitchPlayerClient({
 
             {/* Existing Registered CPs */}
             <div className="space-y-2.5">
-              <h3 className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+              <h3 className="text-xs font-medium text-[var(--ink-muted)]">
                 Verified Channel Partners ({cps.length})
               </h3>
               {cps.map((cp) => {

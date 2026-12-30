@@ -67,18 +67,18 @@ export default function CorridorsIndexPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-14 px-4 pt-12 sm:px-6 sm:pt-16">
+      <main className="mx-auto max-w-7xl space-y-20 px-4 pt-12 sm:px-6 sm:pt-16">
         {/* Hero: DPIIT Macro Context + Affirmative Conversion Framing */}
         <section className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="space-y-4 lg:col-span-8">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-900">
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 tp-eyebrow text-emerald-900">
               <MapPin className="h-3.5 w-3.5" />
               {NATIONAL_IILB_HIGHLIGHTS.asOfDate}
             </span>
-            <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-[var(--ink-primary)] sm:text-5xl">
+            <h1 className="font-serif text-4xl leading-[1.12] tracking-tight text-[var(--ink-primary)] sm:text-5xl">
               India Growth Corridor Intelligence for Developers, IPCs &amp; Mandate Teams
             </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)]">
+            <p className="max-w-2xl text-base leading-[1.7] text-[var(--ink-secondary)]">
               Explore infrastructure benchmarks, plug-and-play utility readiness, and Google Maps
               connectivity across India’s fastest-absorbing industrial, commercial SCO, and plotted
               corridors—then turn your own corridor layout into a live interactive pitch room in
@@ -86,31 +86,31 @@ export default function CorridorsIndexPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5 lg:col-span-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+          <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6 lg:col-span-4">
+            <p className="tp-eyebrow text-[var(--ink-muted)]">
               National Supply Milestone (DPIIT)
             </p>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-[#FAF9F6] p-3">
-                <p className="font-serif text-2xl text-[var(--ink-primary)]">
+                <p className="font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
                   {NATIONAL_IILB_HIGHLIGHTS.mappedParks}
                 </p>
                 <p className="text-[11px] text-[var(--ink-muted)]">Mapped Industrial Parks</p>
               </div>
               <div className="rounded-xl bg-[#FAF9F6] p-3">
-                <p className="font-serif text-2xl text-[#15803D]">
+                <p className="font-sans font-semibold tracking-[-0.01em] text-xl text-[#15803D]">
                   {NATIONAL_IILB_HIGHLIGHTS.availableHectares}
                 </p>
                 <p className="text-[11px] text-[var(--ink-muted)]">Open Industrial Land</p>
               </div>
               <div className="rounded-xl bg-[#FAF9F6] p-3">
-                <p className="font-serif text-2xl text-[var(--ink-primary)]">
+                <p className="font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
                   {NATIONAL_IILB_HIGHLIGHTS.plugAndPlayParks}
                 </p>
                 <p className="text-[11px] text-[var(--ink-muted)]">Operational Plug-and-Play</p>
               </div>
               <div className="rounded-xl bg-[#FAF9F6] p-3">
-                <p className="font-serif text-2xl text-[#9a4d1f]">
+                <p className="font-sans font-semibold tracking-[-0.01em] text-xl text-[#9a4d1f]">
                   {NATIONAL_IILB_HIGHLIGHTS.bhavyaNewParks}
                 </p>
                 <p className="text-[11px] text-[var(--ink-muted)]">
@@ -125,7 +125,7 @@ export default function CorridorsIndexPage() {
         <section className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              <p className="tp-eyebrow text-[var(--ink-muted)]">
                 Interactive Micro-Market Briefs
               </p>
               <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)]">
@@ -155,10 +155,10 @@ export default function CorridorsIndexPage() {
                   </div>
 
                   <div>
-                    <h3 className="font-serif text-2xl text-[var(--ink-primary)]">
+                    <h3 className="font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
                       {corridor.name}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    <p className="mt-2 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                       {corridor.headline}
                     </p>
                   </div>
@@ -179,7 +179,7 @@ export default function CorridorsIndexPage() {
                   <div className="grid grid-cols-2 gap-2.5 border-y border-[var(--border-hairline)] py-3.5 text-xs">
                     {corridor.metrics.slice(0, 2).map((m) => (
                       <div key={m.label}>
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                        <p className="text-xs font-medium text-[var(--ink-muted)]">
                           {m.label}
                         </p>
                         <p className="mt-0.5 font-semibold text-[var(--ink-primary)]">{m.value}</p>
@@ -213,13 +213,13 @@ export default function CorridorsIndexPage() {
         <section className="rounded-3xl border border-[var(--border-hairline)] bg-[#151412] p-8 text-[#F6F4EF] sm:p-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="space-y-3 lg:col-span-8">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-emerald-400">
+              <p className="tp-eyebrow text-emerald-400">
                 Built for Every Indian Growth Corridor
               </p>
               <h2 className="font-serif text-3xl text-white sm:text-4xl">
                 Turn your sanctioned site layout into a live, shareable corridor pitch room.
               </h2>
-              <p className="max-w-2xl text-sm leading-relaxed text-[#D6D3CD]">
+              <p className="max-w-2xl text-sm leading-[1.7] text-[#D6D3CD]">
                 Upload your CAD plan or masterplan image, tag available plots or warehouse bays,
                 mint lead-locked Channel Partner links, and share one high-trust URL across
                 WhatsApp, IPCs, and global buyer desks.

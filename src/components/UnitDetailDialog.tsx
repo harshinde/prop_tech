@@ -246,14 +246,14 @@ export function UnitDetailDialog({
             {/* Core Metrics Row */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-3">
-                <p className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">Area</p>
+                <p className="text-xs font-medium text-[var(--ink-muted)]">Area</p>
                 <p className="mt-0.5 font-mono text-base font-bold">
                   {unit.areaValue.toLocaleString('en-IN')} {unit.areaUnit}
                 </p>
                 <p className="text-[11px] text-[var(--ink-secondary)]">{unit.dimensions}</p>
               </div>
               <div className="rounded-xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-3">
-                <p className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                <p className="text-xs font-medium text-[var(--ink-muted)]">
                   {project.assetType === 'industrial_park' ? 'Annual Lease' : 'Price Guide'}
                 </p>
                 {priceUnlocked ? (
@@ -273,7 +273,7 @@ export function UnitDetailDialog({
                 )}
               </div>
               <div className="rounded-xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-3">
-                <p className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                <p className="text-xs font-medium text-[var(--ink-muted)]">
                   Orientation
                 </p>
                 <p className="mt-0.5 text-base font-bold">{unit.facing}</p>
@@ -284,7 +284,7 @@ export function UnitDetailDialog({
                 </p>
               </div>
               <div className="rounded-xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-3">
-                <p className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">Access</p>
+                <p className="text-xs font-medium text-[var(--ink-muted)]">Access</p>
                 <p className="mt-0.5 text-sm font-bold leading-snug">{unit.roadWidth}</p>
                 <p className="text-[11px] text-[var(--ink-secondary)]">
                   {unit.attributes.plcTag || unit.status.replace('_', ' ')}
@@ -295,7 +295,7 @@ export function UnitDetailDialog({
             {/* Polymorphic Vertical Specs + Vastu / Industrial Badge Strip */}
             <div className="rounded-xl border border-[var(--border-hairline)] bg-white p-4">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)]">
                   <Compass className="h-4 w-4 text-[#9a4d1f]" />
                   {project.assetType === 'industrial_park'
                     ? 'Grade-A Technical Specifications'
@@ -341,7 +341,7 @@ export function UnitDetailDialog({
             {/* Interactive Financial / Yield Calculator */}
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-4">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)]">
                   <Calculator className="h-4 w-4" />
                   {meta.calculatorMode === 'emi'
                     ? 'Indicative EMI & Down-Payment Estimator'
@@ -433,16 +433,16 @@ export function UnitDetailDialog({
 
             {/* Lead-Lock & Cost Sheet / Digital EOI Flow */}
             {receipt ? (
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 space-y-4">
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 space-y-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
                       <CheckCircle2 className="h-4 w-4" />
                       {receipt.existingFirstTouchPreserved
                         ? 'Existing First-Touch Lead Lock Preserved'
                         : 'Cryptographic Lead Lock & Gate Pass Issued'}
                     </span>
-                    <h3 className="mt-1 font-serif text-xl text-[#151412]">
+                    <h3 className="mt-1 font-sans font-semibold tracking-[-0.01em] text-lg text-[#151412]">
                       Cost Sheet Unlocked for {unit.code} ({formatInrCompact(unit.priceInr)})
                     </h3>
                     <p className="mt-1 text-xs text-[var(--ink-secondary)]">
@@ -481,9 +481,9 @@ export function UnitDetailDialog({
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-[var(--border-hairline)] bg-white p-5">
+              <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-[var(--border-hairline)] bg-white p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-serif text-xl text-[var(--ink-primary)]">
+                  <h3 className="font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
                     Unlock Cost Sheet, Book Site Visit or Submit EOI
                   </h3>
                   {activeCp && (

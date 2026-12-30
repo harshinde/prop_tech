@@ -67,9 +67,9 @@ const SLIDES: HeroSlide[] = [
 function SlideVisual({ type }: { type: HeroSlide['visualType'] }) {
   if (type === 'cad_masterplan') {
     return (
-      <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[#FAF8F3] p-5 text-[#151412]">
+      <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[#FAF8F3] p-6 text-[#151412]">
         <div className="flex items-center justify-between text-[11px]">
-          <span className="font-mono uppercase tracking-wider text-[var(--ink-muted)]">
+          <span className="font-medium text-[var(--ink-muted)]">
             Architectural CAD Site Plan • Phase 1
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">
@@ -141,9 +141,9 @@ function SlideVisual({ type }: { type: HeroSlide['visualType'] }) {
 
   if (type === 'demand_heatmap') {
     return (
-      <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[#151412] p-5 text-[#F6F4EF]">
+      <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[#151412] p-6 text-[#F6F4EF]">
         <div className="flex items-center justify-between text-[11px]">
-          <span className="font-mono uppercase tracking-wider text-[#D6D3CD]">
+          <span className="font-medium text-[#D6D3CD]">
             Live Demand Heatmap • Pricing Signals
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 border border-amber-400/40 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-200">
@@ -184,9 +184,9 @@ function SlideVisual({ type }: { type: HeroSlide['visualType'] }) {
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-white p-5 text-[#151412]">
+    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-white p-6 text-[#151412]">
       <div className="flex items-center justify-between text-[11px]">
-        <span className="font-mono uppercase tracking-wider text-[var(--ink-muted)]">
+        <span className="font-medium text-[var(--ink-muted)]">
           Channel Partner Co-Branded Link
         </span>
         <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">
@@ -299,13 +299,13 @@ export function PlatformHeroShowcase() {
 
         {/* Active Slide Copy */}
         <div className="min-h-[210px] space-y-3">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#9a4d1f]">
+          <p className="tp-eyebrow text-[#9a4d1f]">
             {slide.eyebrow}
           </p>
-          <h1 className="font-serif text-4xl leading-[1.06] tracking-tight text-[var(--ink-primary)] sm:text-5xl lg:text-6xl">
+          <h1 className="font-serif text-4xl leading-[1.12] tracking-tight text-[var(--ink-primary)] sm:text-5xl lg:text-6xl">
             {slide.headline}
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
+          <p className="max-w-2xl text-base leading-[1.7] text-[var(--ink-secondary)] sm:text-lg">
             {slide.subheadline}
           </p>
         </div>

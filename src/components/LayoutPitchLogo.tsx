@@ -62,7 +62,7 @@ export function LayoutPitchLogo({
         </span>
         {subtitle && (
           <span
-            className={`hidden font-mono text-[10px] uppercase tracking-[0.16em] sm:inline ${subColor}`}
+            className={`hidden border-l border-[var(--border-hairline)] pl-2.5 text-xs font-medium sm:inline ${subColor}`}
           >
             {subtitle}
           </span>

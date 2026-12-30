@@ -126,7 +126,7 @@ export default async function CorridorBriefPage({
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-14 px-4 pt-10 sm:px-6 sm:pt-14">
+      <main className="mx-auto max-w-7xl space-y-20 px-4 pt-10 sm:px-6 sm:pt-14">
         {/* SECTION 1: Above-the-Fold Split Hero + Direct Conversion Card */}
         <section className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="space-y-6 lg:col-span-8">
@@ -144,7 +144,7 @@ export default async function CorridorBriefPage({
 
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-900">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 tp-eyebrow text-emerald-900">
                   <MapPin className="h-3.5 w-3.5" />
                   {corridor.programTag}
                 </span>
@@ -153,20 +153,20 @@ export default async function CorridorBriefPage({
                 </span>
               </div>
 
-              <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-[var(--ink-primary)] sm:text-5xl">
+              <h1 className="font-serif text-4xl leading-[1.12] tracking-tight text-[var(--ink-primary)] sm:text-5xl">
                 {corridor.name}
               </h1>
 
               <p className="text-lg font-medium text-[var(--ink-primary)]">{corridor.headline}</p>
 
-              <p className="max-w-3xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+              <p className="max-w-3xl text-sm leading-[1.7] text-[var(--ink-secondary)] sm:text-base">
                 {corridor.executiveSummary}
               </p>
             </div>
 
             {/* Anchor Sectors */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+              <span className="text-xs font-medium text-[var(--ink-muted)]">
                 Anchor Demand:
               </span>
               {corridor.anchorSectors.map((sector) => (
@@ -186,13 +186,13 @@ export default async function CorridorBriefPage({
                   key={metric.label}
                   className="rounded-2xl border border-[var(--border-hairline)] bg-white p-4"
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  <p className="text-xs font-medium text-[var(--ink-muted)]">
                     {metric.label}
                   </p>
-                  <p className="mt-1.5 font-serif text-xl font-medium text-[var(--ink-primary)]">
+                  <p className="mt-1.5 font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
                     {metric.value}
                   </p>
-                  <p className="mt-1 text-xs leading-snug text-[var(--ink-secondary)]">
+                  <p className="mt-1 text-sm leading-[1.6] text-[var(--ink-secondary)]">
                     {metric.subtext}
                   </p>
                 </div>
@@ -202,7 +202,7 @@ export default async function CorridorBriefPage({
 
           {/* High-Conversion Corridor Action Card */}
           <aside className="rounded-3xl border border-[#151412]/15 bg-[#151412] p-6 text-[#F6F4EF] shadow-sm lg:sticky lg:top-24 lg:col-span-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 tp-eyebrow text-emerald-300">
               <Sparkles className="h-3 w-3" /> For Corridor Developers &amp; IPCs
             </span>
 
@@ -210,7 +210,7 @@ export default async function CorridorBriefPage({
               {corridor.conversionCtaTitle}
             </h2>
 
-            <p className="mt-2.5 text-xs leading-relaxed text-[#D6D3CD]">
+            <p className="mt-2.5 text-sm leading-[1.7] text-[#D6D3CD]">
               {corridor.conversionCtaBody}
             </p>
 
@@ -263,7 +263,7 @@ export default async function CorridorBriefPage({
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              <p className="tp-eyebrow text-[var(--ink-muted)]">
                 Spatial Connectivity Map
               </p>
               <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)]">
@@ -293,7 +293,7 @@ export default async function CorridorBriefPage({
           {/* Utilities & Readiness */}
           <div className="space-y-4 lg:col-span-5">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              <p className="tp-eyebrow text-[var(--ink-muted)]">
                 Infrastructure &amp; Utility Readiness
               </p>
               <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)]">
@@ -305,16 +305,16 @@ export default async function CorridorBriefPage({
               {corridor.utilities.map((spec) => (
                 <div
                   key={spec.label}
-                  className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5"
+                  className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                    <span className="text-xs font-medium text-[var(--ink-muted)]">
                       {spec.label}
                     </span>
                     <Zap className="h-3.5 w-3.5 text-[#15803D]" />
                   </div>
-                  <p className="mt-1 font-serif text-xl text-[var(--ink-primary)]">{spec.value}</p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-1 font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">{spec.value}</p>
+                  <p className="mt-1.5 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                     {spec.detail}
                   </p>
                 </div>
@@ -325,7 +325,7 @@ export default async function CorridorBriefPage({
           {/* 3-Vertical Real Estate Opportunities in This Corridor */}
           <div className="space-y-4 lg:col-span-7">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              <p className="tp-eyebrow text-[var(--ink-muted)]">
                 Active Private Development Formats
               </p>
               <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)]">
@@ -339,7 +339,7 @@ export default async function CorridorBriefPage({
                 return (
                   <div
                     key={opp.title}
-                    className="rounded-2xl border border-[var(--border-hairline)] bg-white p-5"
+                    className="rounded-2xl border border-[var(--border-hairline)] bg-white p-6"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="rounded-full bg-[#FAF9F6] border border-[var(--border-hairline)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--ink-primary)]">
@@ -352,12 +352,12 @@ export default async function CorridorBriefPage({
                         Use {meta.shortLabel} Template →
                       </Link>
                     </div>
-                    <h3 className="mt-3 font-serif text-2xl text-[var(--ink-primary)]">
+                    <h3 className="mt-3 font-sans font-semibold tracking-[-0.01em] text-xl text-[var(--ink-primary)]">
                       {opp.title}
                     </h3>
                     <div className="mt-3 grid gap-3 sm:grid-cols-2 text-xs">
                       <div className="rounded-xl bg-[#FAF9F6] p-3">
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                        <p className="text-xs font-medium text-[var(--ink-muted)]">
                           Typical Inventory Format
                         </p>
                         <p className="mt-1 font-medium text-[var(--ink-primary)]">
@@ -365,7 +365,7 @@ export default async function CorridorBriefPage({
                         </p>
                       </div>
                       <div className="rounded-xl bg-[#FAF9F6] p-3">
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                        <p className="text-xs font-medium text-[var(--ink-muted)]">
                           Primary Buyer &amp; Occupier Base
                         </p>
                         <p className="mt-1 font-medium text-[var(--ink-primary)]">
@@ -373,7 +373,7 @@ export default async function CorridorBriefPage({
                         </p>
                       </div>
                     </div>
-                    <p className="mt-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    <p className="mt-3 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                       <strong className="text-[var(--ink-primary)]">Pitch Edge:</strong>{' '}
                       {opp.pitchHighlight}
                     </p>
@@ -388,7 +388,7 @@ export default async function CorridorBriefPage({
         <section className="rounded-3xl border border-[var(--border-hairline)] bg-white p-6 sm:p-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              <p className="tp-eyebrow text-[var(--ink-muted)]">
                 From Layout Plan to Closed Deals
               </p>
               <h2 className="mt-1 font-serif text-3xl text-[var(--ink-primary)]">
@@ -405,40 +405,40 @@ export default async function CorridorBriefPage({
           </div>
 
           <div className="mt-7 grid gap-5 md:grid-cols-3">
-            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-5">
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-6">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#15803D]">
                 <Layers className="h-4 w-4" /> Step 01 • Upload &amp; Tag
               </div>
-              <h3 className="mt-2 font-serif text-xl text-[var(--ink-primary)]">
+              <h3 className="mt-2 font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
                 Digitize Your Sanctioned Layout
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-1.5 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                 Upload your CAD layout, masterplan sheet, and CSV unit inventory into LayoutPitch
                 Studio to map interactive clickable plots, SCO blocks, or warehouse bays.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-5">
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-6">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#15803D]">
                 <ShieldCheck className="h-4 w-4" /> Step 02 • Equip Partners
               </div>
-              <h3 className="mt-2 font-serif text-xl text-[var(--ink-primary)]">
+              <h3 className="mt-2 font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
                 Mint Co-Branded CP &amp; IPC Links
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-1.5 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                 Issue verified partner links displaying each broker’s contact bar alongside a 45-day
                 first-touch lead lock and scannable Site-Visit Gate Pass QR code.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-5">
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[#FAF9F6] p-6">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#15803D]">
                 <BarChart3 className="h-4 w-4" /> Step 03 • Price From Demand
               </div>
-              <h3 className="mt-2 font-serif text-xl text-[var(--ink-primary)]">
+              <h3 className="mt-2 font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)]">
                 Act on Live Unit Demand Heatmaps
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-1.5 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                 Track unit views, cost-sheet unlocks, and EOI velocity in real time to optimize PLC
                 pricing, stage releases, and broker incentives.
               </p>
@@ -450,7 +450,7 @@ export default async function CorridorBriefPage({
         <section className="space-y-5 border-t border-[var(--border-hairline)] pt-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              <p className="tp-eyebrow text-[var(--ink-muted)]">
                 Continue Exploring
               </p>
               <h2 className="mt-1 font-serif text-2xl text-[var(--ink-primary)]">
@@ -470,15 +470,15 @@ export default async function CorridorBriefPage({
               <Link
                 key={other.slug}
                 href={`/corridors/${other.slug}`}
-                className="group rounded-2xl border border-[var(--border-hairline)] bg-white p-5 transition hover:border-[#151412]/40"
+                className="group rounded-2xl border border-[var(--border-hairline)] bg-white p-6 transition hover:border-[#151412]/40"
               >
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                <p className="text-xs font-medium text-[var(--ink-muted)]">
                   {other.state} • {other.city}
                 </p>
-                <h3 className="mt-1.5 font-serif text-xl text-[var(--ink-primary)] group-hover:text-[#15803D] transition">
+                <h3 className="mt-1.5 font-sans font-semibold tracking-[-0.01em] text-lg text-[var(--ink-primary)] group-hover:text-[#15803D] transition">
                   {other.shortName}
                 </h3>
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-1.5 line-clamp-2 text-sm leading-[1.7] text-[var(--ink-secondary)]">
                   {other.headline}
                 </p>
                 <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-primary)]">
